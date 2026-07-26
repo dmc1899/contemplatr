@@ -1,2 +1,7 @@
 # contemplatr
-Contemplates things people say
+Contemplates things people say using:
+
+## transcriptor
+Transcribes videos online.
+
+
