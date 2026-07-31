@@ -44,7 +44,7 @@ def download_audio(youtube_url: str, output_path: str, run_dir: str | Path | Non
         output_dir = Path(run_dir) / "audio"
     else:
         timestamp = datetime.now().strftime("%Y-%m-%dT%H-%M-%S")
-        output_dir = base_directory / "downloads" / video_id / "audio" / timestamp
+        output_dir = base_directory / "resources" / video_id / "audio" / timestamp
     output_dir.mkdir(parents=True, exist_ok=True)
 
     output = output_dir / output_name
