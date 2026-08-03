@@ -2,14 +2,19 @@ import os
 import sys
 import logging
 import time
+from pathlib import Path
+from typing import Optional
+
 import torch
 import whisperx
 from whisperx.diarize import DiarizationPipeline
+from whisperx.utils import get_writer
+
 from dotenv import load_dotenv
 
 load_dotenv()  # Load environment variables from .env file
 
-# Setup structured logging to print timestamps and step progress to stdout
+# Setup structured logging
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
@@ -19,38 +24,42 @@ logging.basicConfig(
 logger = logging.getLogger("Transcriptor")
 
 
-def transcribe_audio(audio_file: str, output_file: str = None):
-    start_time = time.time()
+def transcribe_audio(
+    audio_file: str, 
+    output_dir: str = ".", 
+    output_format: str = "json"
+):
+    """
+    Transcribe and diarize audio using WhisperX, saving output via built-in writers.
     
+    :param audio_file: Path to input audio file.
+    :param output_dir: Directory where transcript files will be saved.
+    :param output_format: 'json', 'srt', 'vtt', 'txt', or 'tsv'.
+    """
+    start_time = time.time()
     device = "cuda" if torch.cuda.is_available() else "cpu"
     batch_size = 16
     compute_type = "float16" if device == "cuda" else "int8"
     hf_token = os.getenv("HF_TOKEN", None)
 
-    logger.info(f"Starting transcription pipeline on device: '{device}'...")
+    logger.info(f"Starting pipeline on device: '{device}'...")
 
-    # 1. Load Audio File
+    # 1. Load Audio
     logger.info(f"Loading audio file: {audio_file}")
     audio = whisperx.load_audio(audio_file)
-    duration_secs = len(audio) / 16000  # whisperx resamples audio to 16kHz
-    logger.info(f"Audio loaded successfully (~{duration_secs / 60:.2f} minutes long).")
 
     # 2. Transcribe
     logger.info("Loading Whisper 'large-v3' model...")
     model = whisperx.load_model("large-v3", device, compute_type=compute_type)
     
-    logger.info("Running Whisper transcription...")
-    # Setting print_progress=True displays WhisperX's built-in progress bar
+    logger.info("Running transcription...")
     result = model.transcribe(audio, batch_size=batch_size, print_progress=True)
-    logger.info(f"Transcription complete. Detected language: '{result['language']}'")
 
-    # 3. Alignment
-    logger.info("Loading forced alignment model...")
+    # 3. Align Timestamps
+    logger.info("Aligning phonemes...")
     model_a, metadata = whisperx.load_align_model(
         language_code=result["language"], device=device
     )
-    
-    logger.info("Aligning phonemes for sub-second timestamps...")
     result = whisperx.align(
         result["segments"],
         model_a,
@@ -58,43 +67,40 @@ def transcribe_audio(audio_file: str, output_file: str = None):
         audio,
         device,
         return_char_alignments=False,
-        print_progress=True  # Show alignment progress bar
+        print_progress=True
     )
-    logger.info("Alignment complete.")
 
-    # 4. Diarization
+    # 4. Speaker Diarization
     if not hf_token:
-        logger.warning("HF_TOKEN not set! Speaker diarization will be skipped.")
+        logger.warning("HF_TOKEN not set! Skipping diarization.")
     else:
-        logger.info("Initializing PyAnnote Diarization Pipeline...")
+        logger.info("Running PyAnnote diarization...")
         diarize_model = DiarizationPipeline(token=hf_token, device=device)
-        
-        logger.info("Running speaker diarization (this may take a few minutes)...")
         diarize_segments = diarize_model(audio)
-        
-        logger.info("Assigning speaker labels to text segments...")
         result = whisperx.assign_word_speakers(diarize_segments, result)
-        logger.info("Diarization complete.")
 
-    # 5. Format & Output
-    formatted_lines = []
-    for segment in result["segments"]:
-        speaker = segment.get("speaker", "UNKNOWN")
-        start, end = segment["start"], segment["end"]
-        text = segment["text"].strip()
-        formatted_lines.append(f"[{start:05.1f}s - {end:05.1f}s] {speaker}: {text}")
+    # 5. Export using built-in WhisperX Writer
+    logger.info(f"Exporting output as {output_format.upper()}...")
+    out_dir = Path(output_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
 
-    if output_file:
-        logger.info(f"Writing transcript to file: {output_file}")
-        with open(output_file, "w", encoding="utf-8") as f:
-            f.write("\n".join(formatted_lines) + "\n")
+    # get_writer automatically creates <audio_filename>.<format> inside output_dir
+    writer = get_writer(output_format, str(out_dir))
+    writer_args = {
+        "max_line_width": None,
+        "max_line_count": None,
+        "highlight_words": False
+    }
+    writer(result, audio_file, writer_args)
 
     elapsed = time.time() - start_time
-    logger.info(f"Pipeline finished successfully in {elapsed:.2f} seconds!")
+    logger.info(f"Done! Saved transcript in {elapsed:.2f}s to '{out_dir.resolve()}'")
     
     return result
 
 
 if __name__ == "__main__":
     audio_path = "/Users/darraghmcconville/Documents/code/contemplatr/transcriptor/resources/hsca/audio/hsca-tom-robinson-interview.mp3"
-    transcribe_audio(audio_path, output_file="tom-robinson-transcript.txt")
+    
+    # Will save to ./transcripts/hsca-tom-robinson-interview.json
+    transcribe_audio(audio_path, output_dir="./transcripts", output_format="json")
