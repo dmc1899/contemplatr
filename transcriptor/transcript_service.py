@@ -146,7 +146,7 @@ def save_transcript_from_segments(
     else:
         base_directory = requested_output.parent if requested_output.parent != Path("") else Path(".")
         timestamp = datetime.now().strftime("%Y-%m-%dT%H-%M-%S")
-        output_dir = base_directory / "downloads" / video_id / "transcription" / timestamp
+        output_dir = base_directory / "resources" / video_id / "transcription" / timestamp
     output_dir.mkdir(parents=True, exist_ok=True)
 
     output = output_dir / output_name
