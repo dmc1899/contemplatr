@@ -24,7 +24,7 @@ This folder defines a three-layer contract model with explicit boundaries.
 - `case` collection item: case metadata and lifecycle.
 - `proceeding` collection item (`proceedings`): collaborative organizing event (commission, committee, conference, meeting, hearing, etc.).
 - `person` collection item (`people`): witness, suspect, victim, expert, or investigator.
-- `source` collection item (`sources`): external evidence object (video, audio, document, image, webpage, social post).
+- `source` collection item (`sources`): external evidence object (video, audio, document, image, webpage, social post) with a remote URI and an optional local URI for any copied/downloaded artifact.
 - `claim` collection item (`claims`): human-meaningful assertion tied to speaker identity and optional proceeding context (for example deposition or subpoena testimony).
 - `fact` collection item (`facts`): curated finding derived from claims.
 
@@ -54,7 +54,8 @@ class Person {
 class Source {
    +source_id: id
    +kind: enum
-   +uri: uri
+   +remote_uri: uri
+   +local_uri: uri?
    +proceeding_id: id?
    +proceeding_relation_type: enum?
 }
@@ -93,8 +94,10 @@ note right of Claim
 end note
 
 note right of Source
-   A source may link to at most one proceeding
-   via proceeding_id + proceeding_relation_type.
+   A source has a remote_uri and may also include
+   a local_uri for a locally copied/downloaded artifact.
+   It may link to at most one proceeding via
+   proceeding_id + proceeding_relation_type.
 end note
 
 note right of Fact
@@ -113,6 +116,7 @@ end note
 - `Case contains Fact`: a case may include zero or more curated findings.
 - `Proceeding participant Person`: proceedings and people are many-to-many.
 - `Proceeding source_of_record Source`: a proceeding may be linked to many sources; each source links to at most one proceeding.
+- `Source remote/local`: each source has a remote URI and may optionally record a local URI for a copied/downloaded artifact.
 - `Proceeding contextualizes Claim`: a claim may reference zero or one proceeding context; a proceeding may contextualize many claims.
 - `Claim asserted_by Person`: each claim has exactly one speaker person; a person may assert many claims.
 - `Claim grounded_in Source`: each claim is grounded in one or more sources (enforced by trace links at integration level).

@@ -22,8 +22,12 @@
       "type": "string",
       "minLength": 1
     },
-    "uri": {
+    "remote_uri": {
       "$ref": "../common.schema.json#/$defs/uri"
+    },
+    "local_uri": {
+      "$ref": "../common.schema.json#/$defs/uri",
+      "description": "URI of a local copy or downloaded artifact, if one exists. This is a copy of the remote source."
     },
     "collected_at": {
       "$ref": "../common.schema.json#/$defs/iso_datetime"
