@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./schemas/investigation/v1/ops/artifact.schema.json",
+  "title": "Operations Artifact Entity v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_id",
+    "kind",
+    "uri",
+    "created_at"
+  ],
+  "properties": {
+    "artifact_id": {
+      "$ref": "../common.schema.json#/$defs/artifact_id"
+    },
+    "kind": {
+      "$ref": "../common.schema.json#/$defs/artifact_kind"
+    },
+    "uri": {
+      "$ref": "../common.schema.json#/$defs/uri"
+    },
+    "mime_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "created_at": {
+      "$ref": "../common.schema.json#/$defs/iso_datetime"
+    },
+    "source_pointer": {
+      "oneOf": [
+        {
+          "$ref": "../common.schema.json#/$defs/source_pointer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "metrics": {
+      "$ref": "../common.schema.json#/$defs/metric_map"
+    }
+  }
+}

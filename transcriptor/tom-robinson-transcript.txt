@@ -1,0 +1,349 @@
+[000.6s - 001.1s] UNKNOWN: Okay.
+[001.2s - 016.2s] UNKNOWN: Please state your name and occupation and your home address.
+[016.7s - 018.3s] UNKNOWN: My name is Thomas Evan.
+[018.8s - 022.5s] UNKNOWN: I'm in the 1320 Ballantyne.
+[022.6s - 029.0s] UNKNOWN: I've been a funeral director most of my life.
+[033.1s - 035.3s] UNKNOWN: And you are aware that the tape recorder is running.
+[035.8s - 040.7s] UNKNOWN: We're with the Select Committee on Assassination Staff, and it's with your permission that we're taping you.
+[041.8s - 043.6s] UNKNOWN: Okay, we've just gone through the backgrounds.
+[044.2s - 057.4s] UNKNOWN: When you were present at the autopsy, prior to beginning your work, could you please detail for us your recollection of events and what you saw once you began your work?
+[058.9s - 059.9s] UNKNOWN: Once I began the autopsy?
+[061.2s - 062.7s] UNKNOWN: I remember the tracheotomy.
+[064.6s - 075.3s] UNKNOWN: I remember the bones of the skull and face badly shattered.
+[075.3s - 078.4s] UNKNOWN: Where on the face really shattered?
+[078.7s - 081.0s] UNKNOWN: Now, you cannot see that from the outside.
+[081.0s - 081.8s] UNKNOWN: This is looking...
+[090.7s - 093.3s] UNKNOWN: How big was that opening?
+[093.3s - 094.9s] UNKNOWN: Was it an official opening?
+[094.9s - 100.0s] UNKNOWN: Well, there of course was an opening from the bullets.
+[100.9s - 103.1s] UNKNOWN: But then they had enlarged that.
+[104.5s - 105.8s] UNKNOWN: The brain had been removed.
+[106.4s - 111.6s] UNKNOWN: Could you tell how large the opening had been because of the bullets?
+[112.2s - 114.4s] UNKNOWN: Not really.
+[114.4s - 118.7s] UNKNOWN: Well, I guess I can because...
+[119.6s - 121.7s] UNKNOWN: A good bit of the bone had been blown away.
+[122.8s - 125.3s] UNKNOWN: There was nothing there to piece together.
+[126.8s - 130.3s] UNKNOWN: So I would say probably a small orange.
+[131.9s - 134.4s] UNKNOWN: It was an estimate of inches in the nature of the shape.
+[135.2s - 135.6s] UNKNOWN: Great.
+[138.4s - 139.1s] UNKNOWN: Circular.
+[139.3s - 141.2s] UNKNOWN: Circular was fairly smooth.
+[141.4s - 142.4s] UNKNOWN: Very good.
+[145.2s - 148.0s] UNKNOWN: Approximately where was this wound located?
+[148.0s - 149.1s] UNKNOWN: Directly behind the
+[150.6s - 151.3s] UNKNOWN: back of his head?
+[151.5s - 154.1s] UNKNOWN: Approximately between the ears or higher up?
+[154.2s - 159.2s] UNKNOWN: No, I would say pretty much between them.
+[159.2s - 161.0s] UNKNOWN: Okay, you saw the head wound.
+[163.6s - 170.7s] UNKNOWN: Could you describe the nature of the broken one?
+[171.1s - 173.5s] UNKNOWN: It was a tracheotomy that they had done.
+[175.0s - 176.6s] UNKNOWN: It was sort of nasty looking.
+[176.6s - 179.5s] UNKNOWN: Was it approximately in the center of the neck or was it deep inside?
+[179.6s - 179.9s] UNKNOWN: No, it
+[182.4s - 186.1s] UNKNOWN: Right in the middle.
+[186.1s - 186.9s] UNKNOWN: The lower part of it.
+[188.2s - 189.7s] UNKNOWN: Was it an unusual shape for a trachea?
+[189.7s - 191.7s] UNKNOWN: It didn't look to you like a normal trachea?
+[191.7s - 194.7s] UNKNOWN: Well, it was sort of angry on one side.
+[194.8s - 195.4s] UNKNOWN: I remember that.
+[195.8s - 196.6s] UNKNOWN: Which side?
+[197.4s - 206.2s] UNKNOWN: Now I... What... Did you notice anything else unusual about the body that you made?
+[206.2s - 206.9s] UNKNOWN: Artificially caused?
+[206.9s - 209.5s] UNKNOWN: It was caused by something that we didn't want to notice.
+[211.9s - 217.4s] UNKNOWN: Probably a little mark at the temples in the hairline.
+[218.7s - 223.7s] UNKNOWN: As I recall, it was so small it could be hidden by the hair.
+[223.7s - 225.3s] UNKNOWN: It didn't have to be covered with anything.
+[225.9s - 230.2s] UNKNOWN: Approximately, I thought it probably a piece of boneless or a piece of the bullet.
+[231.3s - 233.3s] UNKNOWN: In other words, there was a little wound.
+[234.2s - 234.4s] UNKNOWN: Yes.
+[234.5s - 238.5s] UNKNOWN: Approximately where, which side of the forehead or the head of the head.
+[242.9s - 244.5s] UNKNOWN: I believe it was on the right side.
+[245.8s - 247.2s] UNKNOWN: On his right side.
+[247.7s - 249.7s] UNKNOWN: And it's an anatomical right.
+[250.8s - 250.9s] UNKNOWN: Yeah.
+[250.9s - 251.1s] UNKNOWN: Okay.
+[251.7s - 255.2s] UNKNOWN: You say it was in the forehead reaching up near the hairline?
+[255.4s - 255.6s] UNKNOWN: Yeah.
+[255.6s - 257.7s] UNKNOWN: You say it was closer to the top of the head?
+[257.8s - 259.3s] UNKNOWN: Somewhere around the temple.
+[260.3s - 260.8s] UNKNOWN: Somewhere.
+[260.8s - 262.5s] UNKNOWN: Approximately what size?
+[262.9s - 264.5s] UNKNOWN: Very small, a quarter of an inch.
+[264.5s - 265.6s] UNKNOWN: A quarter of an inch.
+[265.7s - 267.1s] UNKNOWN: It was all the damage.
+[269.0s - 270.9s] UNKNOWN: Had it been closed up by the doctors?
+[271.1s - 271.4s] UNKNOWN: No.
+[271.4s - 271.6s] UNKNOWN: No.
+[272.1s - 273.5s] UNKNOWN: No, I didn't have to close it.
+[274.6s - 277.3s] UNKNOWN: If anything, I just would probably have put a little wax on it.
+[279.3s - 283.2s] UNKNOWN: Were you the one who was responsible for closing these wounds in the head?
+[284.7s - 287.6s] UNKNOWN: Well, we all worked on it.
+[288.2s - 295.8s] UNKNOWN: Once the body was embalmed arterially, they brought us a piece of heavy-duty rubber.
+[297.0s - 298.2s] UNKNOWN: Again, to fill this area.
+[298.5s - 300.8s] UNKNOWN: Buried in the back of the head.
+[300.8s - 301.1s] UNKNOWN: Yeah.
+[304.3s - 307.1s] UNKNOWN: I went on and took, I remember treating the viscera.
+[315.6s - 316.4s] UNKNOWN: What's the viscera?
+[316.6s - 317.6s] UNKNOWN: The organs.
+[322.5s - 325.4s] UNKNOWN: Like I said, we all tried to help one another.
+[326.0s - 330.1s] UNKNOWN: Well, okay, you had to close the wound in the back of the head using the rubber.
+[330.7s - 332.4s] UNKNOWN: What other work had to be done on the hip?
+[335.7s - 338.0s] UNKNOWN: It had to be all dried out and packed.
+[339.0s - 347.1s] UNKNOWN: This rubber placed in there, and the calvary and the skin all pulled back over it as much as possible and stitched into that piece of rubber.
+[347.5s - 349.2s] UNKNOWN: We were afraid, again, at least.
+[350.7s - 355.5s] UNKNOWN: And like I say, once the body is moved or shaken in the casket of it,
+[356.3s - 359.6s] UNKNOWN: carried up the Capitol steps and opened again there or something.
+[359.6s - 360.9s] UNKNOWN: We had to be very careful.
+[360.9s - 362.2s] UNKNOWN: There would have been blood on the pillow.
+[363.5s - 365.4s] UNKNOWN: Was there any other work that you had to do on the head?
+[367.3s - 369.8s] UNKNOWN: I did the makeup, cosmetic.
+[370.7s - 376.1s] UNKNOWN: Were there any other rooms on the head other than the little one in the Great Temple area and the big room in the back?
+[377.0s - 377.4s] UNKNOWN: That's all I
+[386.8s - 390.2s] UNKNOWN: In fact, we wanted the hair there to hide as much as possible.
+[392.4s - 393.2s] UNKNOWN: But it wouldn't have hit.
+[393.4s - 397.2s] UNKNOWN: I mean, putting the head into the pillow and the casket wouldn't have hit anything.
+[399.5s - 402.6s] UNKNOWN: Do you think it was possible that there was some other wound under the hair?
+[403.0s - 404.3s] UNKNOWN: Did you look for other wounds?
+[404.3s - 406.4s] UNKNOWN: Oh, yeah, we would have, I think, found that.
+[417.3s - 438.1s] UNKNOWN: Well, I stayed on the left side of the body throughout the whole thing.
+[438.7s - 441.5s] UNKNOWN: Did you get a good look at that wound you saw?
+[442.4s - 442.9s] UNKNOWN: Oh, yes.
+[442.9s - 444.7s] UNKNOWN: I looked right over it for some time.
+[447.4s - 449.1s] UNKNOWN: And what did you feel caused that wound?
+[449.7s - 453.1s] UNKNOWN: I think either a piece of bone or a piece of the bullet.
+[453.8s - 455.9s] UNKNOWN: A very small piece of scrap.
+[456.6s - 458.3s] UNKNOWN: So did it pierce the entire skull?
+[458.4s - 464.2s] UNKNOWN: Could you see from the inside that it was evident from inside the skull as well as outside?
+[464.9s - 468.5s] UNKNOWN: That the inside of the skull was badly smashed.
+[468.5s - 469.0s] UNKNOWN: So you...
+[469.0s - 470.1s] UNKNOWN: The bones of the head.
+[470.1s - 476.2s] UNKNOWN: So it could have well been a piece of... Could have passed through there or...
+[483.0s - 484.2s] UNKNOWN: A bullet must have hit him.
+[485.0s - 486.7s] UNKNOWN: One of those bullets hit him terribly.
+[487.2s - 488.2s] UNKNOWN: He hit him just right.
+[490.3s - 500.7s] UNKNOWN: Well, what is your understanding of how the bullets went through the head and where it went?
+[500.7s - 503.0s] UNKNOWN: Did it stop in the head?
+[503.1s - 504.0s] UNKNOWN: I don't think so.
+[504.6s - 505.9s] UNKNOWN: Where did it exit?
+[506.2s - 508.3s] UNKNOWN: Well, it exited in many pieces.
+[516.0s - 520.4s] UNKNOWN: of this bullet from all over his hand.
+[520.5s - 525.4s] UNKNOWN: In other words, where do you feel the bullet entered?
+[525.6s - 526.8s] UNKNOWN: I think it entered right here.
+[528.1s - 530.6s] UNKNOWN: In that back major wound there?
+[530.6s - 530.9s] UNKNOWN: Yeah.
+[560.8s - 565.3s] UNKNOWN: Yes, that did go through my mind.
+[565.7s - 567.7s] UNKNOWN: Well, they had the little pieces.
+[568.1s - 571.5s] UNKNOWN: They picked them out.
+[573.7s - 581.1s] UNKNOWN: So you feel that that's the only place that a significant size of a bullet could have existed?
+[581.5s - 582.4s] UNKNOWN: There was no bullet.
+[583.1s - 587.2s] UNKNOWN: Was it a fragment or a piece of the bone?
+[596.0s - 600.0s] UNKNOWN: holes anywhere?
+[600.1s - 600.3s] UNKNOWN: No.
+[600.7s - 605.6s] UNKNOWN: So what is your understanding of what happened to the bullet once it hit the head?
+[606.1s - 607.8s] UNKNOWN: You say the bullet went into pieces.
+[608.3s - 609.9s] UNKNOWN: That's what I would think.
+[610.4s - 616.0s] UNKNOWN: You mentioned earlier that the FBI agent said something to you about the bullets shattering.
+[616.1s - 622.3s] UNKNOWN: Yeah, I was watching all this and I asked him about it after he discussed with me.
+[623.4s - 626.8s] UNKNOWN: The reason why all those people had to be there, I had questions for him.
+[627.8s - 628.7s] UNKNOWN: I wanted to know.
+[629.1s - 630.9s] UNKNOWN: And what did he say about the little show?
+[631.5s - 635.3s] UNKNOWN: He just explained to me that on occasion that happened.
+[636.4s - 638.1s] UNKNOWN: The boardroom was smashing.
+[639.2s - 641.2s] UNKNOWN: A great many people.
+[641.2s - 643.8s] UNKNOWN: And you gathered from what he said.
+[643.8s - 645.2s] UNKNOWN: It was his impression of Daddy.
+[651.1s - 654.8s] UNKNOWN: Do you know that this man's an FBI agent?
+[655.8s - 657.2s] UNKNOWN: Oh, he showed me some credentials.
+[657.4s - 665.1s] UNKNOWN: I don't know whether it was secret service or...
+[695.8s - 702.9s] UNKNOWN: I'm pretty sure he told me that was his vehicle.
+[702.9s - 703.7s] UNKNOWN: Ballistics.
+[704.9s - 710.7s] UNKNOWN: Ballistics.
+[710.9s - 716.0s] UNKNOWN: About the thorax area, you said that there was an irregular.
+[717.1s - 718.7s] UNKNOWN: So I said it was a nasty one.
+[719.2s - 719.6s] UNKNOWN: Brachialis.
+[737.7s - 738.4s] UNKNOWN: situation.
+[741.1s - 744.0s] UNKNOWN: It was examined very carefully.
+[744.0s - 748.6s] UNKNOWN: The throat, the whole throat was removed.
+[748.7s - 751.1s] UNKNOWN: Did you gather that all that was removed?
+[754.1s - 759.3s] UNKNOWN: Was it your understanding that that was just tracheotomy or was it some other cause?
+[759.8s - 764.0s] UNKNOWN: Maybe you made it ragged or something else.
+[765.1s - 766.1s] UNKNOWN: Something about it.
+[767.2s - 768.1s] UNKNOWN: Call it exiting from there.
+[768.1s - 768.7s] UNKNOWN: They call it exiting.
+[768.7s - 771.2s] UNKNOWN: I don't know whether I heard physicians talking about it or whether I read it.
+[797.7s - 799.4s] UNKNOWN: Something exited the other side.
+[800.3s - 803.1s] UNKNOWN: Where did that something come from?
+[803.1s - 808.6s] UNKNOWN: Where would it have entered on the other side of your generation of life?
+[809.6s - 810.4s] UNKNOWN: Where did it come from?
+[810.4s - 810.9s] UNKNOWN: Or another hole?
+[811.6s - 817.7s] UNKNOWN: Well, another hole or some other place, either coming from the head down and out.
+[818.5s - 821.0s] UNKNOWN: That might have been.
+[821.0s - 823.6s] UNKNOWN: That might have been coming from the head and down.
+[825.3s - 826.0s] UNKNOWN: Is it all in...
+[826.6s - 828.8s] UNKNOWN: straight line here coming down.
+[831.6s - 834.5s] UNKNOWN: Was there any other mark, hole, or wound?
+[835.2s - 837.2s] UNKNOWN: I saw the body turned over.
+[837.6s - 838.8s] UNKNOWN: And it was turned over.
+[838.8s - 840.9s] UNKNOWN: And it was having on its side.
+[842.1s - 843.0s] UNKNOWN: Rolled from each side.
+[843.0s - 851.0s] UNKNOWN: I saw a lot down below where the doctors had been working.
+[852.0s - 855.7s] UNKNOWN: Did you see anything between the head and the
+[869.3s - 871.3s] UNKNOWN: The lungs were examined very carefully.
+[874.3s - 875.2s] UNKNOWN: Did they say anything?
+[875.7s - 879.7s] UNKNOWN: They had lots to say about everything they did.
+[883.7s - 887.3s] UNKNOWN: Am I correct that you said all this area was exposed?
+[888.5s - 889.0s] UNKNOWN: Oh, yes.
+[889.9s - 892.6s] UNKNOWN: This was all raised in all this.
+[892.7s - 895.4s] UNKNOWN: It's all cut open.
+[897.9s - 898.2s] UNKNOWN: So...
+[901.5s - 905.6s] UNKNOWN: Specifically, when you saw the body, you saw the back region.
+[906.4s - 923.0s] UNKNOWN: I want to know specifically if either you know that there was not a wound from the head down the back neck or whatever, or that the autopsy work may have either obliterated it or made it not evident to you in such a way.
+[923.0s - 924.0s] UNKNOWN: It might have done that.
+[924.0s - 925.6s] UNKNOWN: There was blood in it.
+[927.3s - 928.4s] UNKNOWN: But the back itself
+[934.3s - 939.4s] UNKNOWN: Was there any wound in the neck?
+[942.5s - 946.4s] UNKNOWN: I can remember the probe.
+[946.4s - 950.3s] UNKNOWN: The probe of all of this whole area here.
+[951.9s - 955.8s] UNKNOWN: It was about an 18-inch piece of metal.
+[961.5s - 973.8s] UNKNOWN: It was at the base of the head, you see, where most of the damage was done, the things that we had to worry about.
+[979.0s - 981.5s] UNKNOWN: So it all runs together in my mind.
+[982.8s - 990.6s] UNKNOWN: Did they probe with anything other than the 18-inch probe, either prior to or after
+[995.9s - 996.9s] UNKNOWN: probe did they use?
+[999.9s - 1001.9s] UNKNOWN: Oh, I don't remember.
+[1002.4s - 1004.1s] UNKNOWN: I remember the probe.
+[1004.8s - 1011.1s] UNKNOWN: What is your impression as to either how far or in what direction they probed with that probe?
+[1011.1s - 1016.6s] UNKNOWN: Or any discussion about the actual probe to indicate either the direction or the depth?
+[1017.5s - 1023.6s] UNKNOWN: I remember they talked about... Do you remember the depth?
+[1024.3s - 1025.8s] UNKNOWN: They took notes
+[1026.4s - 1027.2s] UNKNOWN: made notes.
+[1033.0s - 1034.3s] UNKNOWN: At this time, did you take any notes?
+[1034.3s - 1034.4s] UNKNOWN: No.
+[1034.5s - 1038.2s] UNKNOWN: Did you take any notes afterwards?
+[1038.2s - 1038.3s] UNKNOWN: No.
+[1038.3s - 1043.5s] UNKNOWN: Did you own any old-time sheets, made sheets, sketches or anything?
+[1043.5s - 1043.7s] UNKNOWN: No.
+[1043.7s - 1046.4s] UNKNOWN: Which is something we always did.
+[1047.3s - 1049.3s] UNKNOWN: Why didn't you this time?
+[1049.3s - 1050.4s] UNKNOWN: I never saw the file.
+[1052.2s - 1056.2s] UNKNOWN: Like I said, everything was done as far as we were
+[1058.5s - 1063.6s] UNKNOWN: On this probe, do you remember if the probe went all the way through wherever they probed?
+[1064.3s - 1066.0s] UNKNOWN: Do you remember if it only went a short way?
+[1066.2s - 1070.3s] UNKNOWN: Do you remember any discussion?
+[1070.6s - 1072.3s] UNKNOWN: You said you remember them talking about the probe.
+[1074.5s - 1079.1s] UNKNOWN: Any discussion at all about whether there was any transit?
+[1089.1s - 1095.6s] UNKNOWN: No, but I'm sure he had it in his notes.
+[1101.1s - 1112.0s] UNKNOWN: Do you remember if they took any very large amounts of metal?
+[1119.8s - 1122.6s] UNKNOWN: And they were all small and could be picked up with four or six.
+[1124.1s - 1127.3s] UNKNOWN: Was there anything that looked like a piece of a bullet that large?
+[1127.3s - 1127.4s] UNKNOWN: No.
+[1127.7s - 1132.3s] UNKNOWN: As far as I know, one of the seven largest pieces was a missile.
+[1135.4s - 1139.8s] UNKNOWN: Maybe it was an inch.
+[1139.8s - 1142.6s] UNKNOWN: You see, they were working around the table, too.
+[1143.7s - 1148.0s] UNKNOWN: I would just get a glance and one would come by and just one would step aside.
+[1154.9s - 1162.9s] UNKNOWN: But most of the work was done to the right of the body.
+[1164.7s - 1166.1s] UNKNOWN: Did you close up the head?
+[1166.1s - 1171.1s] UNKNOWN: Did you help close up the other parts of the body as well?
+[1171.2s - 1171.6s] UNKNOWN: I did it.
+[1171.6s - 1174.5s] UNKNOWN: The back and the front.
+[1176.1s - 1177.7s] UNKNOWN: Oh, I did the front, yeah.
+[1180.4s - 1182.2s] UNKNOWN: Was there much heavy load up in the back?
+[1188.3s - 1191.1s] UNKNOWN: I don't remember that.
+[1191.1s - 1193.6s] UNKNOWN: I don't remember anything happened to really be done.
+[1193.7s - 1197.3s] UNKNOWN: But I think in the back where the body had to be turned over.
+[1197.4s - 1201.5s] UNKNOWN: Because when they do the autopsy, they basically open the front up.
+[1201.5s - 1201.8s] UNKNOWN: That's right.
+[1201.8s - 1203.5s] UNKNOWN: They just look around and they don't have to.
+[1204.3s - 1206.9s] UNKNOWN: Well, they didn't open him up in the back.
+[1225.7s - 1231.4s] UNKNOWN: And if it was a bullet, could you tell any kind of pain?
+[1233.5s - 1235.3s] UNKNOWN: No, not really.
+[1235.4s - 1242.1s] UNKNOWN: Did you notice any pieces of bone or metal in there?
+[1243.4s - 1243.6s] UNKNOWN: No.
+[1248.0s - 1251.0s] UNKNOWN: When the, in the front of the body, the whole front was open.
+[1256.3s - 1257.9s] UNKNOWN: any part of the body below the head.
+[1258.1s - 1258.3s] UNKNOWN: No.
+[1258.9s - 1261.3s] UNKNOWN: If we had found something like that, we would have given it to you.
+[1267.4s - 1276.3s] UNKNOWN: So, your impression, where is the lowest point on the body that any metal fragment is found?
+[1276.3s - 1286.0s] UNKNOWN: Somehow I feel like there was, I recall vaguely or something, that there was something found in this
+[1287.7s - 1288.1s] UNKNOWN: All right.
+[1292.9s - 1295.4s] UNKNOWN: Is that what I'm going to call the chest?
+[1295.5s - 1295.8s] UNKNOWN: Yes.
+[1295.9s - 1296.0s] UNKNOWN: Okay.
+[1296.4s - 1301.6s] UNKNOWN: Do you remember it to be metallic or a piece of wood?
+[1302.1s - 1307.0s] UNKNOWN: I think that they found a piece of metal, a piece of bullet.
+[1307.0s - 1313.7s] UNKNOWN: Do you remember there being...
+[1316.3s - 1317.6s] UNKNOWN: Anything unusual?
+[1319.1s - 1322.4s] UNKNOWN: Any larger pieces of metal turned over to anyone?
+[1322.4s - 1325.8s] UNKNOWN: Turned over to a witness doctor?
+[1325.8s - 1325.9s] UNKNOWN: No.
+[1326.0s - 1331.5s] UNKNOWN: No, he was, he had his function there.
+[1332.8s - 1339.1s] UNKNOWN: But, no, it was the pathologists who were doing the work.
+[1353.0s - 1354.4s] UNKNOWN: the assassination of the autopsy.
+[1354.4s - 1359.0s] UNKNOWN: You heard some things or you read some things which struck you as incorrect.
+[1360.1s - 1360.5s] UNKNOWN: Oh, yeah.
+[1360.5s - 1361.9s] UNKNOWN: What were those things?
+[1362.6s - 1363.5s] UNKNOWN: The time.
+[1364.1s - 1364.8s] UNKNOWN: Time of what?
+[1365.3s - 1366.9s] UNKNOWN: That the people moved.
+[1368.5s - 1369.5s] UNKNOWN: You meant for the autopsy?
+[1369.6s - 1370.0s] UNKNOWN: Yeah.
+[1372.7s - 1373.9s] UNKNOWN: The body was taken.
+[1373.9s - 1377.1s] UNKNOWN: The body never came back.
+[1387.6s - 1406.5s] UNKNOWN: Can I ask you what your impression is of, you know, from your work on the body, which, about the nature of the wounds or the nature of the bullets, which would something of what you've already said, or which would contradict what some other people may have said.
+[1407.4s - 1411.2s] UNKNOWN: You said that a bullet came in the back of the head, shattered the bone.
+[1411.3s - 1412.7s] UNKNOWN: I remember that big wound.
+[1412.8s - 1414.0s] UNKNOWN: I remember something of that.
+[1415.9s - 1419.4s] UNKNOWN: And it caused us the most concern.
+[1419.8s - 1428.7s] UNKNOWN: So you were not surprised that such a large piece of bone would have been, say, shattered at the point of entrance of the bullet?
+[1429.2s - 1430.4s] UNKNOWN: That did not surprise you?
+[1430.7s - 1430.9s] UNKNOWN: No.
+[1431.0s - 1431.6s] UNKNOWN: Is that normal?
+[1431.6s - 1432.0s] UNKNOWN: I don't know.
+[1432.0s - 1434.1s] UNKNOWN: I have seen them so many times.
+[1446.0s - 1455.3s] UNKNOWN: He was obviously hit.
+[1455.7s - 1466.2s] UNKNOWN: And I remember thinking, my God, how could he have been hit any time at all with a wound like that.
+[1468.6s - 1470.1s] UNKNOWN: And you're feeling about the forehead.
+[1471.5s - 1475.6s] UNKNOWN: You felt then and you feel now that that was cold as
+[1485.1s - 1488.5s] UNKNOWN: Let me just clear up this one thing about the back.
+[1489.2s - 1493.9s] UNKNOWN: To what extent, if any, was that back area opened up?
+[1494.3s - 1497.5s] UNKNOWN: Was that just... No, it was opened up.
+[1497.6s - 1498.8s] UNKNOWN: The brain had to come out.
+[1498.8s - 1499.7s] UNKNOWN: I mean below.
+[1500.3s - 1501.1s] UNKNOWN: Below that movement.
+[1501.1s - 1503.5s] UNKNOWN: In other words, the neck back.
+[1503.7s - 1506.0s] UNKNOWN: Well, it was well examined, I recall.
+[1506.5s - 1510.1s] UNKNOWN: In the sense of being cut open or looked at?
+[1510.3s - 1511.8s] UNKNOWN: I mean looked at and cut.
+[1512.7s - 1513.6s] UNKNOWN: How big a cut?
+[1513.6s - 1515.9s] UNKNOWN: Where would the cut have gone from it to?
+[1517.6s - 1518.5s] UNKNOWN: I don't remember.
+[1518.6s - 1521.0s] UNKNOWN: It went off in many angles.
+[1521.5s - 1524.6s] UNKNOWN: It was not a nice, clean cut.
+[1525.3s - 1529.4s] UNKNOWN: But would they cut open the neck to look in there?
+[1529.7s - 1532.1s] UNKNOWN: They had this all cut.
+[1532.2s - 1532.4s] UNKNOWN: Okay.
+[1532.5s - 1536.6s] UNKNOWN: How far down on the back of the neck did they have cut open?
+[1536.6s - 1538.3s] UNKNOWN: That's what's bothering me.
+[1538.4s - 1541.7s] UNKNOWN: I can't recall whether you would say they went into the back or not.
+[1543.1s - 1544.3s] UNKNOWN: I remember seeing the back.
+[1545.9s - 1549.7s] UNKNOWN: So you had to close up the work that they did on the neck.
+[1549.8s - 1550.9s] UNKNOWN: You had to close it up.
+[1551.0s - 1551.3s] UNKNOWN: Yes.
+[1552.2s - 1558.5s] UNKNOWN: And it seems to me that Ed did that.
+[1560.3s - 1560.8s] UNKNOWN: Ed Sterling.
+[1563.2s - 1564.2s] UNKNOWN: So you don't recall.
+[1581.8s - 1585.6s] UNKNOWN: And do you remember any discussion of the possibility that there was a wound in that area?
+[1589.4s - 1596.4s] UNKNOWN: Or is it your impression now that there was a wound in that area, or was the only wound that was present on the back of the president was in the back of his head?
+[1598.4s - 1608.0s] UNKNOWN: No, I don't know.
+[1608.3s - 1608.8s] UNKNOWN: What is yours?
+[1613.7s - 1614.6s] UNKNOWN: in the upper back?
+[1622.2s - 1623.6s] UNKNOWN: Well, I don't remember.
+[1623.7s - 1632.2s] UNKNOWN: It's vaguely in my mind that there is.
+[1632.4s - 1634.6s] UNKNOWN: I mean, I have not bothered to think about it.
+[1635.1s - 1636.8s] UNKNOWN: I haven't even bothered to read most
+[1644.2s - 1652.6s] UNKNOWN: And I thought that, well, they should wait a little bit longer.
+[1653.6s - 1656.2s] UNKNOWN: I remember something about it.
+[1656.8s - 1657.8s] UNKNOWN: Oh, God, isn't that awful?
+[1658.1s - 1663.2s] UNKNOWN: I just, I put it out of my mind as much as possible.
+[1665.9s - 1669.6s] UNKNOWN: The press was not coming.
+[1671.3s - 1672.7s] UNKNOWN: Undertakers are Texans.
+[1688.8s - 1692.3s] UNKNOWN: I think for now this is about all we need.

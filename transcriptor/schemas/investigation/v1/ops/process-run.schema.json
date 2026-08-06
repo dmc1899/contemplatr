@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./schemas/investigation/v1/ops/process-run.schema.json",
+  "title": "Operations Process Run Entity v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "stage",
+    "started_at",
+    "status"
+  ],
+  "properties": {
+    "run_id": {
+      "$ref": "../common.schema.json#/$defs/run_id"
+    },
+    "stage": {
+      "$ref": "../common.schema.json#/$defs/run_stage"
+    },
+    "tool": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "input_artifact_ids": {
+      "$ref": "../common.schema.json#/$defs/id_array"
+    },
+    "output_artifact_ids": {
+      "$ref": "../common.schema.json#/$defs/id_array"
+    },
+    "input_source_ids": {
+      "$ref": "../common.schema.json#/$defs/id_array"
+    },
+    "started_at": {
+      "$ref": "../common.schema.json#/$defs/iso_datetime"
+    },
+    "ended_at": {
+      "oneOf": [
+        {
+          "$ref": "../common.schema.json#/$defs/iso_datetime"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "stage_confidence": {
+      "$ref": "../common.schema.json#/$defs/nullable_confidence"
+    },
+    "error_message": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

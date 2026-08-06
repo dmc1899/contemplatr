@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./schemas/investigation/v1/bundle.schema.json",
+  "title": "Investigation Bundle Contract v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "core",
+    "trace",
+    "ops"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "investigation.contracts.v1"
+    },
+    "core": {
+      "$ref": "./core/index.schema.json"
+    },
+    "trace": {
+      "$ref": "./trace/index.schema.json"
+    },
+    "ops": {
+      "$ref": "./ops/index.schema.json"
+    }
+  }
+}

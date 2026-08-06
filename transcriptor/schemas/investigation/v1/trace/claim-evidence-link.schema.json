@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./schemas/investigation/v1/trace/claim-evidence-link.schema.json",
+  "title": "Trace Claim Evidence Link Entity v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "link_id",
+    "claim_id",
+    "source_id",
+    "segment_id",
+    "relation_type"
+  ],
+  "properties": {
+    "link_id": {
+      "$ref": "../common.schema.json#/$defs/entity_id"
+    },
+    "claim_id": {
+      "$ref": "../common.schema.json#/$defs/claim_id"
+    },
+    "source_id": {
+      "$ref": "../common.schema.json#/$defs/source_id"
+    },
+    "segment_id": {
+      "$ref": "../common.schema.json#/$defs/segment_id"
+    },
+    "relation_type": {
+      "type": "string",
+      "enum": [
+        "direct_quote",
+        "paraphrase",
+        "inference"
+      ]
+    },
+    "support_strength": {
+      "$ref": "../common.schema.json#/$defs/nullable_confidence"
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

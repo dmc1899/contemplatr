@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./schemas/investigation/v1/core/person.schema.json",
+  "title": "Core Person Entity v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "person_id",
+    "display_name",
+    "person_type"
+  ],
+  "properties": {
+    "person_id": {
+      "$ref": "../common.schema.json#/$defs/person_id"
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "legal_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "default": []
+    },
+    "person_type": {
+      "type": "string",
+      "enum": [
+        "witness",
+        "suspect",
+        "victim",
+        "investigator",
+        "expert",
+        "other"
+      ]
+    },
+    "affiliation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "category"
+      ],
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "military",
+            "civilian",
+            "unknown"
+          ]
+        },
+        "organization_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unit_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "service_branch_code": {
+          "enum": [
+            "USN",
+            "USA",
+            "USAF",
+            "USMC",
+            "USCG",
+            null
+          ]
+        },
+        "service_branch_name": {
+          "enum": [
+            "United States Navy",
+            "United States Army",
+            "United States Air Force",
+            "United States Marine Corps",
+            "United States Coast Guard",
+            null
+          ]
+        }
+      }
+    },
+    "military": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "rank_or_rate_code",
+            "rank_or_rate_name",
+            "corps_or_specialty_code",
+            "corps_or_specialty_name",
+            "pay_grade"
+          ],
+          "properties": {
+            "rank_or_rate_code": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rank_or_rate_name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "corps_or_specialty_code": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "corps_or_specialty_name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "pay_grade": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^(O-[1-9]|W-[1-5]|E-(?:[1-9]|1[0-2]))$"
+            }
+          }
+        }
+      ],
+      "default": null
+    },
+    "credibility_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "base_reliability": {
+          "$ref": "../common.schema.json#/$defs/confidence"
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

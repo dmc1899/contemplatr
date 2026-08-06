@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./schemas/investigation/v1/trace/index.schema.json",
+  "title": "Evidence Trace Contract v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_segments",
+    "claim_evidence_links"
+  ],
+  "properties": {
+    "source_segments": {
+      "type": "array",
+      "items": {
+        "$ref": "./source-segment.schema.json"
+      }
+    },
+    "claim_evidence_links": {
+      "type": "array",
+      "items": {
+        "$ref": "./claim-evidence-link.schema.json"
+      }
+    }
+  }
+}

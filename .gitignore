@@ -217,3 +217,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 transcriptor/resources/**/audio/
+
+!transcriptor/resources/hsca/audio/
+
+.DS_Store

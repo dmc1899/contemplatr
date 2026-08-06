@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./schemas/investigation/v1/ops/index.schema.json",
+  "title": "Operations Contract v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifacts",
+    "process_runs"
+  ],
+  "properties": {
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "./artifact.schema.json"
+      }
+    },
+    "process_runs": {
+      "type": "array",
+      "items": {
+        "$ref": "./process-run.schema.json"
+      }
+    }
+  }
+}
