@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./schemas/investigation/v1/core/proceeding.schema.json",
+  "title": "Core Proceeding Entity v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "proceeding_id",
+    "kind",
+    "name"
+  ],
+  "properties": {
+    "proceeding_id": {
+      "$ref": "../common.schema.json#/$defs/proceeding_id"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "commission",
+        "committee",
+        "conference",
+        "meeting",
+        "hearing",
+        "task_force",
+        "working_group",
+        "other"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sponsor_organization": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "jurisdiction": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "start_date": {
+      "oneOf": [
+        {
+          "$ref": "../common.schema.json#/$defs/iso_date"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "end_date": {
+      "oneOf": [
+        {
+          "$ref": "../common.schema.json#/$defs/iso_date"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "participant_person_ids": {
+      "$ref": "../common.schema.json#/$defs/id_array"
+    }
+  }
+}

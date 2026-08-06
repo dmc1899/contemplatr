@@ -219,3 +219,5 @@ __marimo__/
 transcriptor/resources/**/audio/
 
 !transcriptor/resources/hsca/audio/
+
+.DS_Store

@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./schemas/investigation/v1/common.schema.json",
+  "title": "Investigation Shared Types v1",
+  "type": "object",
+  "$defs": {
+    "entity_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{2,63}$"
+    },
+    "iso_datetime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "iso_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "nullable_confidence": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/confidence"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "uri": {
+      "type": "string",
+      "format": "uri"
+    },
+    "source_kind": {
+      "type": "string",
+      "enum": [
+        "video",
+        "audio",
+        "document",
+        "image",
+        "webpage",
+        "social_post",
+        "other"
+      ]
+    },
+    "segment_locator_type": {
+      "type": "string",
+      "enum": [
+        "timestamp_range",
+        "page_range",
+        "char_range",
+        "bbox",
+        "other"
+      ]
+    },
+    "run_stage": {
+      "type": "string",
+      "enum": [
+        "download",
+        "audio_extract",
+        "asr",
+        "ocr",
+        "diarization",
+        "claim_extraction",
+        "entity_resolution",
+        "fact_scoring",
+        "other"
+      ]
+    },
+    "artifact_kind": {
+      "type": "string",
+      "enum": [
+        "audio_file",
+        "transcript_text",
+        "ocr_text",
+        "diarized_transcript",
+        "claims_export",
+        "other"
+      ]
+    },
+    "language_tag": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+    },
+    "person_id": {
+      "$ref": "#/$defs/entity_id"
+    },
+    "source_id": {
+      "$ref": "#/$defs/entity_id"
+    },
+    "claim_id": {
+      "$ref": "#/$defs/entity_id"
+    },
+    "fact_id": {
+      "$ref": "#/$defs/entity_id"
+    },
+    "proceeding_id": {
+      "$ref": "#/$defs/entity_id"
+    },
+    "segment_id": {
+      "$ref": "#/$defs/entity_id"
+    },
+    "run_id": {
+      "$ref": "#/$defs/entity_id"
+    },
+    "artifact_id": {
+      "$ref": "#/$defs/entity_id"
+    },
+    "source_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id"
+      ],
+      "properties": {
+        "source_id": {
+          "$ref": "#/$defs/entity_id"
+        },
+        "fragment": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Timestamp range, page range, or region reference."
+        }
+      }
+    },
+    "id_array": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entity_id"
+      },
+      "uniqueItems": true
+    },
+    "evidence_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "segment_id"
+      ],
+      "properties": {
+        "source_id": {
+          "$ref": "#/$defs/source_id"
+        },
+        "segment_id": {
+          "$ref": "#/$defs/segment_id"
+        },
+        "relation_type": {
+          "type": "string",
+          "enum": [
+            "direct_quote",
+            "paraphrase",
+            "inference"
+          ]
+        },
+        "support_strength": {
+          "$ref": "#/$defs/confidence"
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "source_pointer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id"
+      ],
+      "properties": {
+        "source_id": {
+          "$ref": "#/$defs/source_id"
+        },
+        "segment_id": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/segment_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "metric_map": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "number",
+          "string",
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "score_breakdown": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "corroboration": {
+          "$ref": "#/$defs/nullable_confidence"
+        },
+        "source_reliability": {
+          "$ref": "#/$defs/nullable_confidence"
+        },
+        "temporal_proximity": {
+          "$ref": "#/$defs/nullable_confidence"
+        },
+        "directness": {
+          "$ref": "#/$defs/nullable_confidence"
+        }
+      }
+    },
+    "entity_link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entity_type",
+        "entity_id"
+      ],
+      "properties": {
+        "entity_type": {
+          "type": "string",
+          "enum": [
+            "person",
+            "location",
+            "object",
+            "organization",
+            "other"
+          ]
+        },
+        "entity_id": {
+          "$ref": "#/$defs/entity_id"
+        }
+      }
+    },
+    "claim_elicitation_mode": {
+      "type": "string",
+      "enum": [
+        "deposition",
+        "subpoena_testimony",
+        "sworn_statement",
+        "public_hearing",
+        "interview",
+        "meeting_statement",
+        "written_submission",
+        "other",
+        "unknown"
+      ]
+    },
+    "source_proceeding_relation_type": {
+      "type": "string",
+      "enum": [
+        "produced_by",
+        "submitted_to",
+        "referenced_in",
+        "other"
+      ]
+    }
+  }
+}

@@ -1,0 +1,352 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./schemas/autopsy-witness-manifest.schema.json",
+  "title": "Autopsy Witness Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "document",
+    "people"
+  ],
+  "properties": {
+    "document": {
+      "$ref": "#/$defs/document"
+    },
+    "people": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/person"
+      }
+    }
+  },
+  "$defs": {
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "source_url",
+        "archive_url",
+        "source_file",
+        "extraction_notes"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "archive_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "source_file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "extraction_notes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "person": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "person_id",
+        "raw_name",
+        "full_name",
+        "affiliation",
+        "military",
+        "civilian",
+        "presence"
+      ],
+      "properties": {
+        "person_id": {
+          "type": "string",
+          "pattern": "^p[0-9]{3}$"
+        },
+        "raw_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "full_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "affiliation": {
+          "$ref": "#/$defs/affiliation"
+        },
+        "military": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/military"
+            }
+          ]
+        },
+        "civilian": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/civilian"
+            }
+          ]
+        },
+        "presence": {
+          "$ref": "#/$defs/presence"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "affiliation": {
+                "properties": {
+                  "type": {
+                    "const": "military"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "military": {
+                "$ref": "#/$defs/military"
+              },
+              "civilian": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "affiliation": {
+                "properties": {
+                  "type": {
+                    "const": "civilian"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "military": {
+                "type": "null"
+              },
+              "civilian": {
+                "$ref": "#/$defs/civilian"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "affiliation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "service_branch_code",
+        "service_branch_name",
+        "organization_name"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "military",
+            "civilian"
+          ]
+        },
+        "service_branch_code": {
+          "enum": [
+            "USN",
+            "USA",
+            null
+          ]
+        },
+        "service_branch_name": {
+          "enum": [
+            "United States Navy",
+            "United States Army",
+            null
+          ]
+        },
+        "organization_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "military": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rank_or_rate_code",
+        "rank_or_rate_name",
+        "officer_or_enlisted",
+        "corps_or_specialty_code",
+        "corps_or_specialty_name",
+        "occupational_code",
+        "pay_grade"
+      ],
+      "properties": {
+        "rank_or_rate_code": {
+          "type": "string",
+          "enum": [
+            "RADM",
+            "VADM",
+            "CAPT",
+            "CDR",
+            "LtCOL",
+            "HM2",
+            "HM3"
+          ]
+        },
+        "rank_or_rate_name": {
+          "type": "string",
+          "enum": [
+            "Rear Admiral",
+            "Vice Admiral",
+            "Captain (Navy)",
+            "Commander (Navy)",
+            "Lieutenant Colonel (Army)",
+            "Hospital Corpsman Second Class",
+            "Hospital Corpsman Third Class"
+          ]
+        },
+        "officer_or_enlisted": {
+          "type": "string",
+          "enum": [
+            "officer",
+            "enlisted"
+          ]
+        },
+        "corps_or_specialty_code": {
+          "enum": [
+            "MC",
+            "HM",
+            null
+          ]
+        },
+        "corps_or_specialty_name": {
+          "enum": [
+            "Medical Corps",
+            "Hospital Corpsman",
+            null
+          ]
+        },
+        "occupational_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pay_grade": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(O-[1-9]|W-[1-5]|E-(?:[1-9]|1[0-2]))$"
+        }
+      }
+    },
+    "civilian": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title_prefix",
+        "profession"
+      ],
+      "properties": {
+        "title_prefix": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "profession": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "presence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "source",
+        "alive_status",
+        "deposition_status",
+        "deposition_note",
+        "notes"
+      ],
+      "properties": {
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alive_status": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "deposition_status": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "deposition_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

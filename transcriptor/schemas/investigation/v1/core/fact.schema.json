@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./schemas/investigation/v1/core/fact.schema.json",
+  "title": "Core Fact Entity v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "fact_id",
+    "statement",
+    "status",
+    "derived_from_claim_ids",
+    "confidence"
+  ],
+  "properties": {
+    "fact_id": {
+      "$ref": "../common.schema.json#/$defs/fact_id"
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "candidate",
+        "accepted",
+        "rejected",
+        "superseded"
+      ]
+    },
+    "derived_from_claim_ids": {
+      "$ref": "../common.schema.json#/$defs/id_array"
+    },
+    "confidence": {
+      "$ref": "../common.schema.json#/$defs/confidence"
+    },
+    "scoring": {
+      "$ref": "../common.schema.json#/$defs/score_breakdown"
+    },
+    "decision_notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./schemas/investigation/v1/trace/source-segment.schema.json",
+  "title": "Trace Source Segment Entity v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "segment_id",
+    "source_id",
+    "locator_type",
+    "locator_value"
+  ],
+  "properties": {
+    "segment_id": {
+      "$ref": "../common.schema.json#/$defs/segment_id"
+    },
+    "source_id": {
+      "$ref": "../common.schema.json#/$defs/source_id"
+    },
+    "locator_type": {
+      "$ref": "../common.schema.json#/$defs/segment_locator_type"
+    },
+    "locator_value": {
+      "type": "string",
+      "minLength": 1
+    },
+    "quoted_text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "speaker_label": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "language": {
+      "oneOf": [
+        {
+          "$ref": "../common.schema.json#/$defs/language_tag"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

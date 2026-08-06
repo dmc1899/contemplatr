@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./schemas/investigation/v1/core/claim.schema.json",
+  "title": "Core Claim Entity v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "claim_id",
+    "claim_text",
+    "speaker_person_id",
+    "claim_type",
+    "verification_state"
+  ],
+  "properties": {
+    "claim_id": {
+      "$ref": "../common.schema.json#/$defs/claim_id"
+    },
+    "claim_text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "normalized_claim": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "proceeding_context": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "proceeding_id",
+            "elicitation_mode"
+          ],
+          "properties": {
+            "proceeding_id": {
+              "$ref": "../common.schema.json#/$defs/proceeding_id"
+            },
+            "elicitation_mode": {
+              "$ref": "../common.schema.json#/$defs/claim_elicitation_mode"
+            },
+            "session_label": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "is_sworn": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        }
+      ],
+      "default": null
+    },
+    "speaker_person_id": {
+      "$ref": "../common.schema.json#/$defs/person_id"
+    },
+    "attribution_confidence": {
+      "$ref": "../common.schema.json#/$defs/nullable_confidence"
+    },
+    "claim_type": {
+      "type": "string",
+      "enum": [
+        "observation",
+        "timeline",
+        "identity",
+        "location",
+        "motive",
+        "hearsay",
+        "opinion",
+        "other"
+      ]
+    },
+    "event_time": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "oneOf": [
+            {
+              "$ref": "../common.schema.json#/$defs/iso_datetime"
+            },
+            {
+              "$ref": "../common.schema.json#/$defs/iso_date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "end": {
+          "oneOf": [
+            {
+              "$ref": "../common.schema.json#/$defs/iso_datetime"
+            },
+            {
+              "$ref": "../common.schema.json#/$defs/iso_date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "precision": {
+          "type": "string",
+          "enum": [
+            "exact",
+            "approximate",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "location_text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "about_entities": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "$ref": "../common.schema.json#/$defs/entity_link"
+      }
+    },
+    "verification_state": {
+      "type": "string",
+      "enum": [
+        "unreviewed",
+        "supported",
+        "contradicted",
+        "inconclusive",
+        "retracted"
+      ]
+    },
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "assessed_at": {
+          "$ref": "../common.schema.json#/$defs/iso_datetime"
+        },
+        "assessor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "consistency_score": {
+          "$ref": "../common.schema.json#/$defs/nullable_confidence"
+        },
+        "corroboration_score": {
+          "$ref": "../common.schema.json#/$defs/nullable_confidence"
+        },
+        "plausibility_score": {
+          "$ref": "../common.schema.json#/$defs/nullable_confidence"
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

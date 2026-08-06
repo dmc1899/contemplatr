@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./schemas/investigation/v1/core/source.schema.json",
+  "title": "Core Source Entity v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_id",
+    "kind",
+    "title",
+    "uri",
+    "collected_at"
+  ],
+  "properties": {
+    "source_id": {
+      "$ref": "../common.schema.json#/$defs/source_id"
+    },
+    "kind": {
+      "$ref": "../common.schema.json#/$defs/source_kind"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "uri": {
+      "$ref": "../common.schema.json#/$defs/uri"
+    },
+    "collected_at": {
+      "$ref": "../common.schema.json#/$defs/iso_datetime"
+    },
+    "publisher": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "language": {
+      "oneOf": [
+        {
+          "$ref": "../common.schema.json#/$defs/language_tag"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "proceeding_id": {
+      "oneOf": [
+        {
+          "$ref": "../common.schema.json#/$defs/proceeding_id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "proceeding_relation_type": {
+      "oneOf": [
+        {
+          "$ref": "../common.schema.json#/$defs/source_proceeding_relation_type"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "proceeding_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "proceeding_id"
+        ]
+      },
+      "then": {
+        "required": [
+          "proceeding_relation_type"
+        ],
+        "properties": {
+          "proceeding_relation_type": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "proceeding_relation_type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "proceeding_relation_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "proceeding_id"
+        ],
+        "properties": {
+          "proceeding_id": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}

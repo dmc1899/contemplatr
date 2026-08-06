@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./schemas/investigation/v1/core/index.schema.json",
+  "title": "Core Investigation Contract v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case",
+    "proceedings",
+    "people",
+    "sources",
+    "claims",
+    "facts"
+  ],
+  "properties": {
+    "case": {
+      "$ref": "./case.schema.json"
+    },
+    "proceedings": {
+      "type": "array",
+      "items": {
+        "$ref": "./proceeding.schema.json"
+      }
+    },
+    "people": {
+      "type": "array",
+      "items": {
+        "$ref": "./person.schema.json"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "./source.schema.json"
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "$ref": "./claim.schema.json"
+      }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "$ref": "./fact.schema.json"
+      }
+    }
+  }
+}
