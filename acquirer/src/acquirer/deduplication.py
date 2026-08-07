@@ -42,7 +42,12 @@ class DeduplicationOrchestrator:
         Returns:
             (is_duplicate: bool, existing_source: Optional[Source], confidence: float)
         """
+        logger.info(
+            f"Checking for duplicates: source={source.source_id}, "
+            f"type={source.source_type}, confidence={dedup_signature.confidence}"
+        )
         existing_sources = self.repository.find_by_source_type(source.source_type)
+        logger.debug(f"Found {len(existing_sources)} existing sources of type {source.source_type}")
         
         for existing in existing_sources:
             # Check if signatures match
@@ -50,11 +55,12 @@ class DeduplicationOrchestrator:
                 confidence = self._calculate_confidence(dedup_signature)
                 if confidence >= threshold:
                     logger.warning(
-                        f"Duplicate detected: new source matches {existing.source_id} "
-                        f"with {confidence:.1%} confidence"
+                        f"Duplicate detected: source {source.source_id} matches {existing.source_id} "
+                        f"with {confidence:.1%} confidence (threshold={threshold:.1%})"
                     )
                     return (True, existing, confidence)
         
+        logger.info(f"No duplicates found for source {source.source_id}")
         return (False, None, 0.0)
     
     def _signatures_match(

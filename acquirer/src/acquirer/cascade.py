@@ -191,7 +191,11 @@ class AcquisitionResultBuilder:
     
     def build(self) -> AcquisitionResult:
         """Build and return AcquisitionResult."""
-        return AcquisitionResult(
+        logger.info(
+            f"Building acquisition result: status={self._status}, "
+            f"content_type={self._content_type}, size={self._file_size}"
+        )
+        result = AcquisitionResult(
             status=self._status,
             content_type_acquired=self._content_type,
             file_path=self._file_path,
@@ -200,3 +204,6 @@ class AcquisitionResultBuilder:
             metadata=self._metadata,
             error_details=self._error_details
         )
+        if self._file_checksum:
+            logger.debug(f"Result checksum: {self._file_checksum}")
+        return result

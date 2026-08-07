@@ -99,11 +99,19 @@ class AccessControlEnforcer:
             AccessDeniedError: Access denied
         """
         if not self.can_access(source, investigator_id, action, is_admin):
+            logger.error(
+                f"Access enforcement failed for investigator {investigator_id} "
+                f"performing '{action}' on {source.source_id}"
+            )
             raise AccessDeniedError(
                 f"Access denied for {investigator_id} to {source.source_id}"
             )
         
         # Log successful access
+        logger.info(
+            f"Access enforcement succeeded: {investigator_id} performing '{action}' "
+            f"on {source.source_id} (admin={is_admin}, case={source.case_id})"
+        )
         self.audit_logger.log_access(
             source_id=source.source_id,
             investigator_id=investigator_id,

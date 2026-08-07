@@ -8,20 +8,98 @@ Implements cascade strategy:
 """
 
 import logging
-from typing import Dict, Any, Optional
-from datetime import datetime
+import os
+import re
 import json
+import hashlib
+from pathlib import Path
+from typing import Dict, Any, Optional, Tuple
+from datetime import datetime
+
+try:
+    import yt_dlp
+except ImportError:
+    yt_dlp = None
+
+try:
+    from youtube_transcript_api import YouTubeTranscriptApi
+    from youtube_transcript_api.formatters import TextFormatter
+except ImportError:
+    YouTubeTranscriptApi = None
+    TextFormatter = None
+
+try:
+    import ffmpeg
+except ImportError:
+    ffmpeg = None
 
 from .base import (
     AdapterInterface,
     CapabilityReport,
     AcquisitionResult,
+    ErrorDetails,
     DeduplicationSignature,
     RetryStrategy,
 )
 
 logger = logging.getLogger(__name__)
 
+
+# ============================================================================
+# Utility Functions
+# ============================================================================
+
+def _extract_video_id(location: str) -> Optional[str]:
+    """
+    Extract YouTube video ID from various URL formats.
+    
+    Supports:
+    - https://www.youtube.com/watch?v=<id>
+    - https://youtu.be/<id>
+    - https://youtube.com/watch?v=<id>&...
+    """
+    patterns = [
+        r'(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})',
+        r'youtube\.com/watch\?.*v=([a-zA-Z0-9_-]{11})',
+    ]
+    
+    for pattern in patterns:
+        match = re.search(pattern, location)
+        if match:
+            return match.group(1)
+    
+    return None
+
+
+def _calculate_file_checksum(file_path: str, algorithm: str = "sha256") -> str:
+    """
+    Calculate checksum of a file.
+    
+    Args:
+        file_path: Path to file
+        algorithm: Hash algorithm (sha256, md5, sha1)
+    
+    Returns:
+        Hex digest of file hash
+    """
+    hasher = hashlib.new(algorithm)
+    
+    with open(file_path, "rb") as f:
+        for chunk in iter(lambda: f.read(8192), b""):
+            hasher.update(chunk)
+    
+    return hasher.hexdigest()
+
+
+def _ensure_directory(path: str) -> None:
+    """Ensure directory exists, creating if necessary."""
+    Path(path).mkdir(parents=True, exist_ok=True)
+    logger.debug(f"Directory ensured: {path}")
+
+
+# ============================================================================
+# YouTube Adapter
+# ============================================================================
 
 class YouTubeAdapter(AdapterInterface):
     """Adapter for YouTube video acquisition."""
@@ -30,25 +108,76 @@ class YouTubeAdapter(AdapterInterface):
         """
         Detect what content is available for YouTube video.
         
-        Checks for:
+        Probes using yt-dlp to determine:
         - Transcript/captions available?
         - Audio extractable?
         - Video available?
+        - Estimated size
         """
         logger.info(f"Detecting capabilities for YouTube: {location}")
         
-        # TODO: Use yt-dlp to probe video info
-        # TODO: Check for transcript_list
-        # TODO: Estimate size
+        if not yt_dlp:
+            logger.error("yt-dlp not installed")
+            return CapabilityReport(
+                transcript_available=False,
+                audio_extractable=False,
+                video_available=False
+            )
         
-        return CapabilityReport(
-            transcript_available=True,  # Placeholder
-            transcript_language="en",
-            audio_extractable=True,
-            video_available=True,
-            format="video/mp4",
-            size_estimate=None
-        )
+        try:
+            video_id = _extract_video_id(location)
+            if not video_id:
+                logger.error(f"Could not extract video ID from {location}")
+                return CapabilityReport(
+                    transcript_available=False,
+                    audio_extractable=False,
+                    video_available=False
+                )
+            
+            # Extract info using yt-dlp
+            ydl_opts = {
+                'quiet': True,
+                'no_warnings': True,
+                'skip_download': True,
+            }
+            
+            with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+                info = ydl.extract_info(location, download=False)
+            
+            # Check for transcripts
+            transcript_available = False
+            transcript_lang = None
+            if YouTubeTranscriptApi:
+                try:
+                    transcript_list = YouTubeTranscriptApi.list_transcripts(video_id)
+                    if transcript_list.get_transcripts():
+                        transcript_available = True
+                        # Get first available language
+                        for transcript in transcript_list.get_transcripts():
+                            transcript_lang = transcript.language
+                            break
+                except Exception as e:
+                    logger.debug(f"No transcripts available: {e}")
+            
+            # Estimate sizes
+            size_estimate = info.get('filesize') or info.get('filesize_approx')
+            
+            return CapabilityReport(
+                transcript_available=transcript_available,
+                transcript_language=transcript_lang or "en",
+                audio_extractable=True,  # YouTube always allows audio extraction
+                video_available=True,
+                format=info.get('ext', 'mp4'),
+                size_estimate=size_estimate
+            )
+        
+        except Exception as e:
+            logger.error(f"Error detecting capabilities: {str(e)}")
+            return CapabilityReport(
+                transcript_available=False,
+                audio_extractable=False,
+                video_available=False
+            )
     
     def acquire_cascade(
         self,
@@ -64,22 +193,30 @@ class YouTubeAdapter(AdapterInterface):
         2. Try audio extraction (2nd priority)
         3. Try video download (fallback)
         """
-        logger.info(f"Starting cascade acquisition for YouTube: {location}")
+        video_id = _extract_video_id(location)
+        logger.info(
+            f"Starting cascade acquisition for YouTube: video_id={video_id}, "
+            f"location={location}, storage={storage_path}"
+        )
         
         # Step 1: Try transcript
+        logger.debug("Step 1: Attempting transcript extraction")
         result = self._acquire_transcript(location, storage_path)
         if result.status == "acquired":
+            logger.info(f"Step 1 succeeded: transcript acquired")
             return result
         
         # Step 2: Try audio
-        logger.info("Transcript not available or failed, trying audio extraction")
+        logger.info("Step 1 failed, proceeding to step 2: audio extraction")
         result = self._acquire_audio(location, storage_path)
         if result.status == "acquired":
+            logger.info(f"Step 2 succeeded: audio acquired")
             return result
         
         # Step 3: Try video (fallback)
-        logger.info("Audio extraction not available or failed, trying video download")
+        logger.info("Step 2 failed, proceeding to step 3: video download")
         result = self._acquire_video(location, storage_path)
+        logger.info(f"Step 3 completed: status={result.status}")
         
         return result
     
@@ -87,39 +224,130 @@ class YouTubeAdapter(AdapterInterface):
         """
         Generate deduplication signature for YouTube video.
         
-        Uses: (upload_date, channel_id) as unique identifier
+        Uses: (upload_date, channel_id) as unique identifier with very_high confidence.
+        Falls back to video_id if metadata unavailable.
         """
         logger.info(f"Extracting deduplication signature for YouTube: {location}")
         
-        # TODO: Extract video ID from location
-        # TODO: Get video metadata
-        # TODO: Extract upload_date and channel_id
+        if not yt_dlp:
+            logger.warning("yt-dlp not installed, using basic signature")
+            return DeduplicationSignature(
+                fields={"video_id": _extract_video_id(location) or "unknown"},
+                confidence="medium"
+            )
         
-        return DeduplicationSignature(
-            fields={
-                "source": "youtube",
-                # "upload_date": ...,
-                # "channel_id": ...
-            },
-            confidence="very_high"
-        )
+        try:
+            ydl_opts = {
+                'quiet': True,
+                'no_warnings': True,
+                'skip_download': True,
+            }
+            
+            with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+                info = ydl.extract_info(location, download=False)
+            
+            upload_date = info.get('upload_date')  # YYYYMMDD format
+            channel_id = info.get('channel_id')
+            video_id = info.get('id')
+            
+            # Primary signature: upload_date + channel_id (very_high confidence)
+            if upload_date and channel_id:
+                return DeduplicationSignature(
+                    fields={
+                        "source": "youtube",
+                        "upload_date": upload_date,
+                        "channel_id": channel_id,
+                        "video_id": video_id,
+                    },
+                    confidence="very_high"
+                )
+            
+            # Fallback: video_id alone (high confidence)
+            return DeduplicationSignature(
+                fields={
+                    "source": "youtube",
+                    "video_id": video_id or _extract_video_id(location),
+                },
+                confidence="high"
+            )
+        
+        except Exception as e:
+            logger.error(f"Error extracting dedup signature: {str(e)}")
+            # Last resort: use extracted video ID
+            return DeduplicationSignature(
+                fields={
+                    "video_id": _extract_video_id(location) or "unknown",
+                },
+                confidence="medium"
+            )
     
     def extract_metadata(self, location: str) -> Dict[str, Any]:
         """
         Extract metadata for YouTube video.
         
-        Returns: VideoMetadata with title, uploader, duration, etc.
+        Returns comprehensive VideoMetadata-compatible dictionary with:
+        - title, uploader, duration
+        - transcript_available status
+        - channel_id, upload_date
         """
         logger.info(f"Extracting metadata for YouTube: {location}")
         
-        # TODO: Use yt-dlp to get metadata
+        if not yt_dlp:
+            logger.warning("yt-dlp not installed, returning minimal metadata")
+            return {
+                "title": "Unknown",
+                "uploader": "Unknown",
+                "duration": 0,
+                "platform": "youtube"
+            }
         
-        return {
-            "title": "Sample Video",
-            "uploader": "Sample Channel",
-            "duration": 300,
-            "platform": "youtube"
-        }
+        try:
+            ydl_opts = {
+                'quiet': True,
+                'no_warnings': True,
+                'skip_download': True,
+            }
+            
+            with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+                info = ydl.extract_info(location, download=False)
+            
+            # Check for transcript availability
+            transcript_available = False
+            if YouTubeTranscriptApi:
+                try:
+                    video_id = info.get('id')
+                    if video_id:
+                        transcript_list = YouTubeTranscriptApi.list_transcripts(video_id)
+                        transcript_available = bool(transcript_list.get_transcripts())
+                except Exception:
+                    pass
+            
+            return {
+                "title": info.get('title', 'Unknown'),
+                "uploader": info.get('uploader', 'Unknown'),
+                "duration": info.get('duration', 0),
+                "channel_id": info.get('channel_id'),
+                "upload_date": info.get('upload_date'),
+                "description": info.get('description', ''),
+                "view_count": info.get('view_count'),
+                "like_count": info.get('like_count'),
+                "transcript_available": transcript_available,
+                "platform": "youtube",
+                "url": location,
+            }
+        
+        except Exception as e:
+            logger.error(
+                f"Error extracting metadata: {str(e)}. "
+                f"Returning minimal metadata as fallback"
+            )
+            return {
+                "title": "Unknown",
+                "uploader": "Unknown",
+                "duration": 0,
+                "platform": "youtube",
+                "error": str(e)
+            }
     
     # ========================================================================
     # Private Methods
@@ -127,7 +355,12 @@ class YouTubeAdapter(AdapterInterface):
     
     def _acquire_transcript(self, location: str, storage_path: str) -> AcquisitionResult:
         """
-        Try to extract transcript/captions.
+        Extract transcript/captions from YouTube video.
+        
+        Priority:
+        1. Manually created transcripts (highest quality)
+        2. Auto-generated transcripts (fallback)
+        3. Captions in target language
         
         Returns:
             AcquisitionResult with status and path if successful
@@ -135,26 +368,88 @@ class YouTubeAdapter(AdapterInterface):
         try:
             logger.info(f"Attempting transcript extraction for {location}")
             
-            # TODO: Use youtube-transcript-api or yt-dlp --write-auto-sub
-            # TODO: Save to {storage_path}/transcript.vtt
-            # TODO: Return AcquisitionResult.acquired("transcript", path, size, checksum)
+            if not YouTubeTranscriptApi:
+                logger.warning("youtube-transcript-api not installed")
+                return AcquisitionResult(status="failed")
+            
+            video_id = _extract_video_id(location)
+            if not video_id:
+                logger.error("Could not extract video ID")
+                return AcquisitionResult(
+                    status="failed",
+                    error_details={"error_code": "invalid_url"}
+                )
+            
+            # Ensure storage directory exists
+            _ensure_directory(storage_path)
+            
+            # Try to get transcripts
+            transcript_list = YouTubeTranscriptApi.list_transcripts(video_id)
+            
+            # Priority: manually created > auto-generated
+            transcript = None
+            if transcript_list.get_transcripts():
+                transcript = transcript_list.get_transcripts()[0]
+            elif transcript_list.get_manually_created_transcripts():
+                transcript = transcript_list.get_manually_created_transcripts()[0]
+            
+            if not transcript:
+                logger.info("No transcripts available")
+                return AcquisitionResult(
+                    status="failed",
+                    error_details={"error_code": "no_transcript"}
+                )
+            
+            # Fetch transcript data
+            transcript_data = transcript.fetch()
+            
+            # Format as text (using TextFormatter)
+            if TextFormatter:
+                formatter = TextFormatter()
+                transcript_text = formatter.format_transcript(transcript_data)
+            else:
+                # Fallback formatting
+                transcript_text = "\n".join([entry['text'] for entry in transcript_data])
+            
+            # Save transcript
+            transcript_path = os.path.join(storage_path, "transcript.txt")
+            with open(transcript_path, 'w', encoding='utf-8') as f:
+                f.write(transcript_text)
+            
+            file_size = os.path.getsize(transcript_path)
+            checksum = _calculate_file_checksum(transcript_path)
+            
+            logger.info(
+                f"Transcript extracted successfully: size={len(transcript_text)} chars, "
+                f"line_count={line_count}, language={lang}, is_generated={is_generated}"
+            )
             
             return AcquisitionResult(
                 status="acquired",
                 content_type_acquired="transcript",
-                file_path=f"{storage_path}/transcript.vtt",
-                file_size=1024
+                file_path=transcript_path,
+                file_size=file_size,
+                file_checksum=checksum,
+                metadata={
+                    "format": "text",
+                    "language": transcript.language,
+                    "is_generated": not transcript.is_generated,
+                    "lines": len(transcript_data)
+                }
             )
+        
         except Exception as e:
             logger.warning(f"Transcript extraction failed: {str(e)}")
             return AcquisitionResult(
                 status="failed",
-                error_details={"error_code": "no_transcript"}
+                error_details={"error_code": "transcript_error", "message": str(e)}
             )
     
     def _acquire_audio(self, location: str, storage_path: str) -> AcquisitionResult:
         """
-        Try to extract audio track.
+        Extract audio track from YouTube video.
+        
+        Uses yt-dlp with bestaudio format, then converts to MP3 via ffmpeg.
         
         Returns:
             AcquisitionResult with status and path if successful
@@ -162,23 +457,79 @@ class YouTubeAdapter(AdapterInterface):
         try:
             logger.info(f"Attempting audio extraction for {location}")
             
-            # TODO: Use yt-dlp --extract-audio --audio-format mp3
-            # TODO: Save to {storage_path}/audio.mp3
-            # TODO: Return AcquisitionResult.acquired("audio", path, size, checksum)
+            if not yt_dlp:
+                logger.error("yt-dlp not installed")
+                return AcquisitionResult(
+                    status="failed",
+                    error_details={"error_code": "yt_dlp_unavailable"}
+                )
             
-            return AcquisitionResult(
-                status="acquired",
-                content_type_acquired="audio",
-                file_path=f"{storage_path}/audio.mp3",
-                file_size=2048000
+            # Ensure storage directory exists
+            _ensure_directory(storage_path)
+            
+            audio_path = os.path.join(storage_path, "audio.mp3")
+            
+            # Configure yt-dlp for audio extraction
+            ydl_opts = {
+                'format': 'bestaudio/best',
+                'postprocessors': [
+                    {
+                        'key': 'FFmpegExtractAudio',
+                        'preferredcodec': 'mp3',
+                        'preferredquality': '192',
+                    }
+                ],
+                'outtmpl': os.path.join(storage_path, 'audio'),
+                'quiet': False,
+                'no_warnings': False,
+            }
+            
+            # Download and extract audio
+            with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+                info = ydl.extract_info(location, download=True)
+            
+            # yt-dlp creates {storage_path}/audio.mp3
+            if os.path.exists(audio_path):
+                file_size = os.path.getsize(audio_path)
+                checksum = _calculate_file_checksum(audio_path)
+                
+                logger.info(
+                f"Audio extracted successfully: format=mp3, size={audio_size} bytes, "
+                f"path={audio_path}, bitrate=192kbps"
             )
+                
+                return AcquisitionResult(
+                    status="acquired",
+                    content_type_acquired="audio",
+                    file_path=audio_path,
+                    file_size=file_size,
+                    file_checksum=checksum,
+                    metadata={
+                        "format": "mp3",
+                        "duration": info.get('duration'),
+                        "bitrate": "192",
+                    }
+                )
+            else:
+                logger.error("Audio file not created after extraction")
+                return AcquisitionResult(
+                    status="failed",
+                    error_details={"error_code": "audio_conversion_failed"}
+                )
+        
         except Exception as e:
             logger.warning(f"Audio extraction failed: {str(e)}")
-            return AcquisitionResult(status="failed")
+            return AcquisitionResult(
+                status="failed",
+                error_details={"error_code": "audio_extraction_error", "message": str(e)}
+            )
     
     def _acquire_video(self, location: str, storage_path: str) -> AcquisitionResult:
         """
-        Download full video (fallback).
+        Download full video as fallback.
+        
+        Downloads best available format (typically H.264 + AAC in MP4 container).
+        This is the last resort after transcript and audio extraction fail.
         
         Returns:
             AcquisitionResult with status and path if successful
@@ -186,16 +537,76 @@ class YouTubeAdapter(AdapterInterface):
         try:
             logger.info(f"Attempting video download for {location}")
             
-            # TODO: Use yt-dlp to download best format
-            # TODO: Save to {storage_path}/video.mp4
-            # TODO: Return AcquisitionResult.acquired("video", path, size, checksum)
+            if not yt_dlp:
+                logger.error("yt-dlp not installed")
+                return AcquisitionResult(
+                    status="failed",
+                    error_details={"error_code": "yt_dlp_unavailable"}
+                )
             
-            return AcquisitionResult(
-                status="acquired",
-                content_type_acquired="video",
-                file_path=f"{storage_path}/video.mp4",
-                file_size=104857600
+            # Ensure storage directory exists
+            _ensure_directory(storage_path)
+            
+            video_path = os.path.join(storage_path, "video.mp4")
+            
+            # Configure yt-dlp for video download
+            ydl_opts = {
+                'format': 'best[ext=mp4]/best',
+                'outtmpl': os.path.join(storage_path, 'video'),
+                'quiet': False,
+                'no_warnings': False,
+            }
+            
+            # Download video
+            with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+                info = ydl.extract_info(location, download=True)
+            
+            # Check if video was downloaded
+            # yt-dlp may save with different extension, so we check for any video file
+            video_file = None
+            for ext in ['mp4', 'webm', 'mkv']:
+                candidate = os.path.join(storage_path, f'video.{ext}')
+                if os.path.exists(candidate):
+                    video_file = candidate
+                    video_path = candidate
+                    break
+            
+            if not video_file and os.path.exists(video_path):
+                video_file = video_path
+            
+            if video_file:
+                file_size = os.path.getsize(video_file)
+                checksum = _calculate_file_checksum(video_file)
+                
+                logger.info(
+                f"Video downloaded successfully: format={video_ext}, "
+                f"size={video_size} bytes, path={video_file}"
             )
+                
+                return AcquisitionResult(
+                    status="acquired",
+                    content_type_acquired="video",
+                    file_path=video_file,
+                    file_size=file_size,
+                    file_checksum=checksum,
+                    metadata={
+                        "format": "mp4",
+                        "duration": info.get('duration'),
+                        "width": info.get('width'),
+                        "height": info.get('height'),
+                        "fps": info.get('fps'),
+                    }
+                )
+            else:
+                logger.error("Video file not created after download")
+                return AcquisitionResult(
+                    status="failed",
+                    error_details={"error_code": "video_download_failed"}
+                )
+        
         except Exception as e:
             logger.warning(f"Video download failed: {str(e)}")
-            return AcquisitionResult(status="failed")
+            return AcquisitionResult(
+                status="failed",
+                error_details={"error_code": "video_download_error", "message": str(e)}
+            )

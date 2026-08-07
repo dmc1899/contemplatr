@@ -65,7 +65,8 @@ class AuditLogger:
         self.repository.create(log_entry)
         
         logger.info(
-            f"Access logged: {investigator_id} performed '{action}' on source {source_id}"
+            f"Access logged: investigator={investigator_id}, action='{action}', "
+            f"source={source_id}, case={case_id}"
         )
         
         return log_entry
@@ -85,7 +86,10 @@ class AuditLogger:
         Returns:
             List of AccessLog entries
         """
-        return self.repository.find_by_source(source_id, limit)
+        logger.info(f"Querying access history for source {source_id} (limit={limit})")
+        results = self.repository.find_by_source(source_id, limit)
+        logger.debug(f"Found {len(results)} access log entries for source {source_id}")
+        return results
     
     def query_investigator_access_history(
         self,
@@ -102,7 +106,10 @@ class AuditLogger:
         Returns:
             List of AccessLog entries
         """
-        return self.repository.find_by_investigator(investigator_id, limit)
+        logger.info(f"Querying access history for investigator {investigator_id} (limit={limit})")
+        results = self.repository.find_by_investigator(investigator_id, limit)
+        logger.debug(f"Found {len(results)} access log entries for investigator {investigator_id}")
+        return results
     
     def query_case_access_history(
         self,
@@ -119,7 +126,10 @@ class AuditLogger:
         Returns:
             List of AccessLog entries
         """
-        return self.repository.find_by_case(case_id, limit)
+        logger.info(f"Querying access history for case {case_id} (limit={limit})")
+        results = self.repository.find_by_case(case_id, limit)
+        logger.debug(f"Found {len(results)} access log entries for case {case_id}")
+        return results
 
 
 # ============================================================================

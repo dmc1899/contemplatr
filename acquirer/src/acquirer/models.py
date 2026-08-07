@@ -13,6 +13,9 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, List, Literal, Optional, Union
 from datetime import datetime
 from uuid import UUID, uuid4
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 # ============================================================================
@@ -69,6 +72,10 @@ class Source:
     def __post_init__(self):
         """Validate and post-process source."""
         self.is_draft = (self.case_id is None)
+        logger.info(
+            f"Source created: id={self.source_id}, type={self.source_type}, "
+            f"status={self.status}, draft={self.is_draft}"
+        )
 
 
 # ============================================================================

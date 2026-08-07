@@ -270,6 +270,9 @@ class AdapterRegistry:
     def __init__(self):
         """Initialize empty registry."""
         self._adapters: Dict[str, Type[AdapterInterface]] = {}
+        import logging
+        self.logger = logging.getLogger(__name__)
+        self.logger.debug("Initializing AdapterRegistry")
     
     def register(self, source_type: str, adapter_class: Type[AdapterInterface]) -> None:
         """
@@ -282,6 +285,7 @@ class AdapterRegistry:
         if not issubclass(adapter_class, AdapterInterface):
             raise TypeError(f"{adapter_class} must extend AdapterInterface")
         self._adapters[source_type] = adapter_class
+        self.logger.info(f"Registered adapter for source type '{source_type}': {adapter_class.__name__}")
     
     def get_adapter(self, source_type: str) -> AdapterInterface:
         """
@@ -297,7 +301,9 @@ class AdapterRegistry:
             KeyError: Source type not registered
         """
         if source_type not in self._adapters:
+            self.logger.error(f"No adapter registered for source type: {source_type}")
             raise KeyError(f"No adapter registered for source type: {source_type}")
+        self.logger.debug(f"Retrieving adapter instance for source type: {source_type}")
         return self._adapters[source_type]()
     
     def supports(self, source_type: str) -> bool:
@@ -310,11 +316,15 @@ class AdapterRegistry:
         Returns:
             bool: True if registered, False otherwise
         """
-        return source_type in self._adapters
+        is_supported = source_type in self._adapters
+        self.logger.debug(f"Checking adapter support for '{source_type}': {is_supported}")
+        return is_supported
     
     def list_supported_types(self) -> List[str]:
         """Get list of registered source types."""
-        return list(self._adapters.keys())
+        types = list(self._adapters.keys())
+        self.logger.info(f"Listing supported adapters: {types}")
+        return types
 
 
 # Global registry instance
