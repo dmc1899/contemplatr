@@ -59,6 +59,11 @@ For spec-kit CLI:
 uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v0.16.0
 ```
 
+or
+```bash
+uv tool install specify-cli
+```
+
 ## Running
 
 See [transcriptor/README.md](transcriptor/README.md) for detailed usage instructions.
