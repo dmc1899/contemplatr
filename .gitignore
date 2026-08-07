@@ -221,3 +221,14 @@ transcriptor/resources/**/audio/
 !transcriptor/resources/hsca/audio/
 
 .DS_Store
+
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
