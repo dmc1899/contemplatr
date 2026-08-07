@@ -129,7 +129,7 @@ src/fake_pipeline/
 
 ## Typing and Contracts
 
-- Type annotations required on public and boundary functions
+- Type annotations required on public and boundary functions and should be used throughout the codebase for clarity and correctness for all variables, function parameters, and return types.  Use `mypy` to enforce type correctness.
 
 ---
 

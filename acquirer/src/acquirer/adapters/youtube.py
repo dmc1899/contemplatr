@@ -41,6 +41,11 @@ from .base import (
     DeduplicationSignature,
     RetryStrategy,
 )
+from ..transcript_formatter import (
+    TranscriptFormatter,
+    TranscriptMetadata,
+    save_transcript_formats,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -149,13 +154,13 @@ class YouTubeAdapter(AdapterInterface):
             transcript_lang = None
             if YouTubeTranscriptApi:
                 try:
-                    transcript_list = YouTubeTranscriptApi.list_transcripts(video_id)
-                    if transcript_list.get_transcripts():
+                    api = YouTubeTranscriptApi()
+                    transcript_list = api.list(video_id)
+                    # Check if any transcripts are available
+                    for transcript in transcript_list:
                         transcript_available = True
-                        # Get first available language
-                        for transcript in transcript_list.get_transcripts():
-                            transcript_lang = transcript.language
-                            break
+                        transcript_lang = transcript.language_code
+                        break
                 except Exception as e:
                     logger.debug(f"No transcripts available: {e}")
             
@@ -317,8 +322,10 @@ class YouTubeAdapter(AdapterInterface):
                 try:
                     video_id = info.get('id')
                     if video_id:
-                        transcript_list = YouTubeTranscriptApi.list_transcripts(video_id)
-                        transcript_available = bool(transcript_list.get_transcripts())
+                        api = YouTubeTranscriptApi()
+                        transcript_list = api.list(video_id)
+                        # If we can iterate over transcripts, they're available
+                        transcript_available = any(True for _ in transcript_list)
                 except Exception:
                     pass
             
@@ -377,64 +384,147 @@ class YouTubeAdapter(AdapterInterface):
                 logger.error("Could not extract video ID")
                 return AcquisitionResult(
                     status="failed",
-                    error_details={"error_code": "invalid_url"}
+                    error_details=ErrorDetails(
+                        error_code="invalid_url",
+                        error_message="Could not extract video ID from URL",
+                        retry_possible=False
+                    )
                 )
             
             # Ensure storage directory exists
             _ensure_directory(storage_path)
             
             # Try to get transcripts
-            transcript_list = YouTubeTranscriptApi.list_transcripts(video_id)
+            api = YouTubeTranscriptApi()
+            transcript_list = api.list(video_id)
             
             # Priority: manually created > auto-generated
             transcript = None
-            if transcript_list.get_transcripts():
-                transcript = transcript_list.get_transcripts()[0]
-            elif transcript_list.get_manually_created_transcripts():
-                transcript = transcript_list.get_manually_created_transcripts()[0]
+            try:
+                # Try to find manually created transcript first
+                transcript = transcript_list.find_manually_created_transcript(['en'])
+            except:
+                try:
+                    # Fall back to any available transcript
+                    transcript = transcript_list.find_transcript(['en'])
+                except:
+                    # Last resort: get the first available
+                    try:
+                        transcript = next(iter(transcript_list))
+                    except StopIteration:
+                        transcript = None
             
             if not transcript:
                 logger.info("No transcripts available")
                 return AcquisitionResult(
                     status="failed",
-                    error_details={"error_code": "no_transcript"}
+                    error_details=ErrorDetails(
+                        error_code="no_transcript",
+                        error_message="No transcripts available for this video",
+                        retry_possible=False
+                    )
                 )
             
             # Fetch transcript data
             transcript_data = transcript.fetch()
             
-            # Format as text (using TextFormatter)
-            if TextFormatter:
-                formatter = TextFormatter()
-                transcript_text = formatter.format_transcript(transcript_data)
-            else:
-                # Fallback formatting
-                transcript_text = "\n".join([entry['text'] for entry in transcript_data])
+            # Convert FetchedTranscript to list of plain dicts
+            if not isinstance(transcript_data, list):
+                try:
+                    # FetchedTranscript is iterable; convert to list of dicts
+                    # Each item is a FetchedTranscriptSnippet - convert to dict via JSON serialization
+                    transcript_list: list = []
+                    for snippet in transcript_data:
+                        # Convert object to dict by serializing and deserializing
+                        if isinstance(snippet, dict):
+                            transcript_list.append(snippet)
+                        else:
+                            # Try to serialize as JSON (works for dict-like objects)
+                            try:
+                                dict_snippet = json.loads(json.dumps(snippet, default=vars))
+                            except (TypeError, ValueError):
+                                # Fallback: try vars() directly
+                                dict_snippet = vars(snippet) if hasattr(snippet, '__dict__') else {}
+                            transcript_list.append(dict_snippet)
+                    
+                    transcript_data = [
+                        {
+                            'text': item.get('text', ''),
+                            'start': item.get('start', 0),
+                            'duration': item.get('duration', 0)
+                        }
+                        for item in transcript_list
+                    ]
+                    logger.info(f"Converted FetchedTranscript to list ({len(transcript_data)} entries)")
+                except Exception as e:
+                    logger.error(f"Failed to convert transcript data to list: {e}")
+                    return AcquisitionResult(
+                        status="failed",
+                        error_details=ErrorDetails(
+                            error_code="invalid_transcript_format",
+                            error_message="Failed to convert transcript data to list format",
+                            retry_possible=False
+                        )
+                    )
             
-            # Save transcript
-            transcript_path = os.path.join(storage_path, "transcript.txt")
-            with open(transcript_path, 'w', encoding='utf-8') as f:
-                f.write(transcript_text)
+            # Extract metadata
+            is_generated = getattr(transcript, 'is_generated', False) if hasattr(transcript, 'is_generated') else False
+            lang = getattr(transcript, 'language', 'unknown') if hasattr(transcript, 'language') else 'unknown'
             
+            # Create transcript metadata
+            metadata = TranscriptMetadata(
+                video_id=video_id,
+                language=lang,
+                is_generated=is_generated,
+                total_duration_seconds=None,  # Could extract from video if available
+                snippet_count=len(transcript_data),
+                extracted_at=datetime.utcnow().isoformat() + "Z"
+            )
+            
+            # Save in multiple formats (JSON primary + plain text export)
+            saved_files = save_transcript_formats(
+                transcript_data=transcript_data,
+                metadata=metadata,
+                output_dir=storage_path,
+                filename_base="transcript"
+            )
+            
+            # Primary format is JSON
+            if "json" not in saved_files:
+                logger.error("Failed to save JSON transcript")
+                return AcquisitionResult(
+                    status="failed",
+                    error_details=ErrorDetails(
+                        error_code="transcript_save_failed",
+                        error_message="Failed to save transcript in JSON format",
+                        retry_possible=True
+                    )
+                )
+            
+            transcript_path = saved_files["json"]
             file_size = os.path.getsize(transcript_path)
             checksum = _calculate_file_checksum(transcript_path)
             
             logger.info(
-                f"Transcript extracted successfully: size={len(transcript_text)} chars, "
-                f"line_count={line_count}, language={lang}, is_generated={is_generated}"
+                f"Transcript extracted successfully: formats={list(saved_files.keys())}, "
+                f"json_size={file_size} bytes, snippets={len(transcript_data)}, "
+                f"language={lang}, is_generated={is_generated}"
             )
             
             return AcquisitionResult(
                 status="acquired",
                 content_type_acquired="transcript",
-                file_path=transcript_path,
+                file_path=transcript_path,  # Points to JSON (primary format)
                 file_size=file_size,
                 file_checksum=checksum,
                 metadata={
-                    "format": "text",
-                    "language": transcript.language,
-                    "is_generated": not transcript.is_generated,
-                    "lines": len(transcript_data)
+                    "format": "json",
+                    "formats_available": list(saved_files.keys()),
+                    "language": lang,
+                    "is_generated": is_generated,
+                    "snippet_count": len(transcript_data),
+                    "plain_text_path": saved_files.get("text"),  # Reference to TXT export
+                    "srt_generation_available": True
                 }
             )
         
@@ -442,7 +532,11 @@ class YouTubeAdapter(AdapterInterface):
             logger.warning(f"Transcript extraction failed: {str(e)}")
             return AcquisitionResult(
                 status="failed",
-                error_details={"error_code": "transcript_error", "message": str(e)}
+                error_details=ErrorDetails(
+                    error_code="transcript_error",
+                    error_message=f"Transcript extraction failed: {str(e)}",
+                    retry_possible=True
+                )
             )
     
     def _acquire_audio(self, location: str, storage_path: str) -> AcquisitionResult:
@@ -514,14 +608,22 @@ class YouTubeAdapter(AdapterInterface):
                 logger.error("Audio file not created after extraction")
                 return AcquisitionResult(
                     status="failed",
-                    error_details={"error_code": "audio_conversion_failed"}
+                    error_details=ErrorDetails(
+                        error_code="audio_conversion_failed",
+                        error_message="Audio file not created after extraction",
+                        retry_possible=True
+                    )
                 )
         
         except Exception as e:
             logger.warning(f"Audio extraction failed: {str(e)}")
             return AcquisitionResult(
                 status="failed",
-                error_details={"error_code": "audio_extraction_error", "message": str(e)}
+                error_details=ErrorDetails(
+                    error_code="audio_extraction_error",
+                    error_message=f"Audio extraction failed: {str(e)}",
+                    retry_possible=True
+                )
             )
     
     def _acquire_video(self, location: str, storage_path: str) -> AcquisitionResult:
@@ -601,12 +703,20 @@ class YouTubeAdapter(AdapterInterface):
                 logger.error("Video file not created after download")
                 return AcquisitionResult(
                     status="failed",
-                    error_details={"error_code": "video_download_failed"}
+                    error_details=ErrorDetails(
+                        error_code="video_download_failed",
+                        error_message="Video file not created after download",
+                        retry_possible=True
+                    )
                 )
         
         except Exception as e:
             logger.warning(f"Video download failed: {str(e)}")
             return AcquisitionResult(
                 status="failed",
-                error_details={"error_code": "video_download_error", "message": str(e)}
+                error_details=ErrorDetails(
+                    error_code="video_download_error",
+                    error_message=f"Video download failed: {str(e)}",
+                    retry_possible=True
+                )
             )
