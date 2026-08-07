@@ -1,0 +1,250 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://contemplatr.dev/schemas/acquisition-manifest.json",
+  "title": "Acquisition Manifest Schema",
+  "description": "Machine-readable catalogue of acquired sources for chain-of-custody and downstream processing",
+  "type": "object",
+  "required": ["manifest_id", "created_timestamp", "created_by", "source_count", "sources"],
+  "properties": {
+    "manifest_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique manifest identifier (UUID v4)"
+    },
+    "created_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp when manifest was created"
+    },
+    "created_by": {
+      "type": "string",
+      "description": "Investigator ID who created manifest"
+    },
+    "case_id": {
+      "type": ["string", "null"],
+      "description": "Associated case ID (null if global manifest)"
+    },
+    "source_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of sources in manifest (must equal sources array length)"
+    },
+    "total_size_bytes": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Sum of all source file sizes in bytes"
+    },
+    "manifest_checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 checksum of this manifest JSON for integrity verification"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Source"
+      },
+      "description": "Array of all sources in manifest"
+    }
+  },
+  "definitions": {
+    "Source": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "source_type",
+        "original_location",
+        "local_storage_path",
+        "acquisition_timestamp",
+        "acquired_by",
+        "status",
+        "content_type_acquired",
+        "metadata"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Unique source identifier"
+        },
+        "case_id": {
+          "type": ["string", "null"],
+          "description": "Associated case ID (null for draft sources)"
+        },
+        "source_type": {
+          "type": "string",
+          "enum": ["youtube_video", "image", "pdf", "ebook", "audio_file", "generic"],
+          "description": "Type of source"
+        },
+        "original_location": {
+          "type": "string",
+          "description": "Original URL or file path (provenance reference)"
+        },
+        "local_storage_path": {
+          "type": "string",
+          "description": "Filesystem path to downloaded content"
+        },
+        "acquisition_timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO 8601 UTC timestamp when source was acquired"
+        },
+        "acquired_by": {
+          "type": "string",
+          "description": "Investigator ID who acquired source"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "pending", "acquired", "partial", "failed"],
+          "description": "Current acquisition status"
+        },
+        "content_type_acquired": {
+          "type": ["string", "null"],
+          "enum": ["transcript", "audio", "video", null],
+          "description": "What content type was actually acquired (cascade result)"
+        },
+        "metadata": {
+          "type": "object",
+          "description": "Type-specific metadata (see definitions below)"
+        }
+      }
+    },
+    "VideoMetadata": {
+      "type": "object",
+      "properties": {
+        "title": { "type": ["string", "null"] },
+        "uploader": { "type": ["string", "null"] },
+        "duration": { "type": ["integer", "null"], "description": "Duration in seconds" },
+        "upload_date": { "type": ["string", "null"], "format": "date-time" },
+        "resolution": { "type": ["string", "null"], "description": "e.g., '1920x1080'" },
+        "platform": { "type": "string", "description": "e.g., 'youtube'" },
+        "transcript_available": { "type": "boolean" },
+        "transcript_language": { "type": ["string", "null"], "description": "ISO 639-1 code" },
+        "transcript_source": {
+          "type": ["string", "null"],
+          "enum": ["auto_generated", "manual", null]
+        },
+        "audio_extractable": { "type": "boolean" },
+        "content_type_acquired": {
+          "type": "string",
+          "enum": ["transcript", "audio", "video"],
+          "description": "Which cascade level succeeded"
+        }
+      },
+      "required": [
+        "platform",
+        "transcript_available",
+        "audio_extractable",
+        "content_type_acquired"
+      ]
+    },
+    "ImageMetadata": {
+      "type": "object",
+      "properties": {
+        "filename": { "type": "string" },
+        "format": { "type": "string", "description": "e.g., 'jpeg', 'png', 'webp'" },
+        "dimensions": {
+          "type": "array",
+          "items": { "type": "integer" },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[width, height] in pixels"
+        },
+        "date_captured": { "type": ["string", "null"], "format": "date-time" },
+        "camera_info": { "type": ["string", "null"], "description": "EXIF or metadata" },
+        "text_extractable_ocr": { "type": "boolean" },
+        "ocr_language": { "type": ["string", "null"] }
+      },
+      "required": [
+        "filename",
+        "format",
+        "dimensions",
+        "text_extractable_ocr"
+      ]
+    },
+    "DocumentMetadata": {
+      "type": "object",
+      "properties": {
+        "filename": { "type": "string" },
+        "page_count": { "type": "integer", "minimum": 1 },
+        "file_size": { "type": "integer", "minimum": 0 },
+        "format": { "type": "string", "description": "Usually 'pdf'" },
+        "text_extractable": { "type": "boolean", "description": "Native text extraction?" },
+        "text_extractable_ocr": { "type": "boolean", "description": "OCR possible?" },
+        "extraction_method": {
+          "type": "string",
+          "enum": ["native", "ocr", "none"],
+          "description": "Recommended method"
+        }
+      },
+      "required": [
+        "filename",
+        "page_count",
+        "file_size",
+        "format",
+        "text_extractable",
+        "text_extractable_ocr",
+        "extraction_method"
+      ]
+    },
+    "AudioMetadata": {
+      "type": "object",
+      "properties": {
+        "filename": { "type": "string" },
+        "duration": { "type": "integer", "description": "Duration in seconds" },
+        "format": { "type": "string", "description": "e.g., 'mp3', 'wav', 'm4a'" },
+        "bitrate": { "type": ["integer", "null"], "description": "kbps" },
+        "sample_rate": { "type": ["integer", "null"], "description": "Hz" },
+        "source_type": {
+          "type": "string",
+          "enum": ["extracted_from_video", "native_audio_file"]
+        },
+        "transcription_ready": { "type": "boolean" },
+        "suggested_transcription_method": { "type": ["string", "null"] }
+      },
+      "required": [
+        "filename",
+        "duration",
+        "format",
+        "source_type",
+        "transcription_ready"
+      ]
+    },
+    "EbookMetadata": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "author": { "type": ["string", "null"] },
+        "format": {
+          "type": "string",
+          "enum": ["epub", "kindle", "pdf"]
+        },
+        "page_count": { "type": "integer", "minimum": 1 },
+        "text_extractable": { "type": "boolean" },
+        "chapters": {
+          "type": ["array", "null"],
+          "items": { "type": "string" }
+        }
+      },
+      "required": [
+        "title",
+        "format",
+        "page_count",
+        "text_extractable"
+      ]
+    },
+    "GenericMetadata": {
+      "type": "object",
+      "properties": {
+        "filename": { "type": "string" },
+        "file_size": { "type": "integer" },
+        "format": { "type": ["string", "null"] },
+        "custom_fields": { "type": "object" }
+      },
+      "required": [
+        "filename",
+        "file_size"
+      ]
+    }
+  }
+}
