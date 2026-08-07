@@ -12,11 +12,19 @@ logging.basicConfig(
     ]
 )
 
+source_manifest = {
+    "source": {
+        "summary": "Oswald's mortician speaking",
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=tUMC3VmRXmo"
+    }
+}
+
 def main():
     adapter = YouTubeAdapter()
     result = cascade_acquire(
         adapter=adapter,
-        location="https://www.youtube.com/watch?v=tUMC3VmRXmo",
+        location="https://www.youtube.com/watch?v=wFOkDXaO3kE",
         storage_path="./sources/"
     )
     print(result)
