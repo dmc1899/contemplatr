@@ -17,7 +17,7 @@ def main():
     result = cascade_acquire(
         adapter=adapter,
         location="https://www.youtube.com/watch?v=tUMC3VmRXmo",
-        storage_path="./downloads/"
+        storage_path="./sources/"
     )
     print(result)
     if result.status == "acquired":

@@ -102,6 +102,80 @@ def _ensure_directory(path: str) -> None:
     logger.debug(f"Directory ensured: {path}")
 
 
+def _normalize_for_folder_name(text: str) -> str:
+    """
+    Normalize text to lowercase folder-safe format with hyphens.
+    
+    Converts to lowercase, replaces spaces and underscores with hyphens,
+    removes special characters, and collapses multiple hyphens.
+    
+    Args:
+        text: Text to normalize
+    
+    Returns:
+        Normalized string safe for use as folder name
+    
+    Example:
+        "The Amazing Video!" -> "the-amazing-video"
+        "My_Cool_Channel" -> "my-cool-channel"
+    """
+    if not text:
+        return "unknown"
+    
+    # Convert to lowercase
+    normalized: str = text.lower()
+    
+    # Replace spaces and underscores with hyphens
+    normalized = normalized.replace(" ", "-").replace("_", "-")
+    
+    # Remove special characters, keep only alphanumeric and hyphens
+    normalized = re.sub(r"[^a-z0-9-]", "", normalized)
+    
+    # Collapse multiple hyphens into single hyphen
+    normalized = re.sub(r"-+", "-", normalized)
+    
+    # Strip leading/trailing hyphens
+    normalized = normalized.strip("-")
+    
+    # Ensure we have something
+    if not normalized:
+        return "unknown"
+    
+    return normalized
+
+
+def _create_video_storage_subfolder(base_path: str, video_title: str, uploader: str) -> str:
+    """
+    Create a normalized subfolder for video transcript storage.
+    
+    Combines video uploader and title into a single hyphenated folder name.
+    Format: {base_path}/youtube-{uploader}-{video-title}/
+    
+    Args:
+        base_path: Base storage path
+        video_title: Video title from metadata
+        uploader: Channel/uploader name from metadata
+    
+    Returns:
+        Full path to the normalized subfolder
+    
+    Example:
+        create_video_storage_subfolder("./downloads/", "How to Code", "TechTutor")
+        -> "./downloads/youtube-techtutor-how-to-code/"
+    """
+    uploader_normalized: str = _normalize_for_folder_name(uploader)
+    title_normalized: str = _normalize_for_folder_name(video_title)
+    
+    # Combine with prefix
+    folder_name: str = f"youtube-{uploader_normalized}-{title_normalized}"
+    full_path: str = os.path.join(base_path, folder_name)
+    
+    _ensure_directory(full_path)
+    logger.info(f"Created video storage subfolder: {full_path}")
+    
+    return full_path
+
+
 # ============================================================================
 # YouTube Adapter
 # ============================================================================
@@ -379,7 +453,7 @@ class YouTubeAdapter(AdapterInterface):
                 logger.warning("youtube-transcript-api not installed")
                 return AcquisitionResult(status="failed")
             
-            video_id = _extract_video_id(location)
+            video_id: str = _extract_video_id(location)
             if not video_id:
                 logger.error("Could not extract video ID")
                 return AcquisitionResult(
@@ -390,6 +464,19 @@ class YouTubeAdapter(AdapterInterface):
                         retry_possible=False
                     )
                 )
+            
+            # Extract video metadata to get title and uploader for folder naming
+            try:
+                video_metadata: Dict[str, Any] = self.extract_metadata(location)
+                video_title: str = video_metadata.get('title', 'unknown-video')
+                uploader: str = video_metadata.get('uploader', 'unknown-channel')
+            except Exception as e:
+                logger.warning(f"Could not extract video metadata: {e}, using defaults")
+                video_title = "unknown-video"
+                uploader = "unknown-channel"
+            
+            # Create normalized subfolder for this video
+            storage_path = _create_video_storage_subfolder(storage_path, video_title, uploader)
             
             # Ensure storage directory exists
             _ensure_directory(storage_path)
