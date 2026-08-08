@@ -1,38 +1,23 @@
 import logging
-from acquirer.adapters.youtube import YouTubeAdapter
-from acquirer.cascade import cascade_acquire
 
-# Configure logging to see messages
+from acquirer.composition_root import run_acquire_source
+from acquirer.logging import BoundaryLoggingAspect
+
 logging.basicConfig(
-    level=logging.DEBUG,
+    level=logging.INFO,
     format='%(asctime)s | %(name)s | %(levelname)s | %(message)s',
     handlers=[
-        logging.StreamHandler(),  # Console output
-        logging.FileHandler('acquirer.log')  # Also save to file
-    ]
+        logging.StreamHandler(),
+        logging.FileHandler('acquirer.log'),
+    ],
 )
 
-source_manifest = {
-    "source": {
-        "summary": "Oswald's mortician speaking",
-        "type": "youtube",
-        "url": "https://www.youtube.com/watch?v=tUMC3VmRXmo"
-    }
-}
 
-def main():
-    adapter = YouTubeAdapter()
-    result = cascade_acquire(
-        adapter=adapter,
-        location="https://www.youtube.com/watch?v=wFOkDXaO3kE",
-        storage_path="./sources/"
-    )
+@BoundaryLoggingAspect
+def main() -> None:
+    result = run_acquire_source()
     print(result)
-    if result.status == "acquired":
-        print(f"Acquired {result.content_type_acquired}")
-        print(f"Path: {result.file_path}")
 
 
-if __name__== "__main__":
-    # Example usage
+if __name__ == "__main__":
     main()
